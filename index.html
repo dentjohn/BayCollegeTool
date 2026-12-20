@@ -226,6 +226,17 @@
   .dr-n { color:var(--t2); font-weight:600; }
   .dr-e { flex:1 1 240px; color:var(--t2); }
   .dr-x { color:var(--am-t); }
+  /* likely / stretch sections */
+  .grp { margin:14px 0 6px; padding:8px 10px; border-radius:var(--rs); border-left:4px solid; }
+  .grp:first-child { margin-top:0; }
+  .grp-likely { background:var(--gr-bg); border-color:var(--gr-t); }
+  .grp-stretch { background:var(--am-bg); border-color:var(--am-t); }
+  .grp-unsorted { background:var(--bg2); border-color:var(--bd2); }
+  .grp-title { font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+  .grp-likely .grp-title { color:var(--gr-t); } .grp-stretch .grp-title { color:var(--am-t); } .grp-unsorted .grp-title { color:var(--t2); }
+  .grp-count { font-weight:500; letter-spacing:0; text-transform:none; margin-left:6px; }
+  .grp-note { font-size:12px; color:var(--t2); margin-top:2px; }
+  .grp-empty { font-size:12px; color:var(--t3); font-style:italic; padding:6px 8px 4px 40px; }
   /* admission fit bars */
   .fit-bars { display:flex; flex-direction:column; gap:14px; margin-top:10px; max-width:420px; }
   .fit-bar { position:relative; padding-top:20px; }
@@ -512,7 +523,7 @@
 'use strict';
 /* ═════════ Settings ═════════
    BUILD and RUBRIC must match netlify/functions/claude-proxy.js. Upload both files together. */
-const BUILD = '2026-12-19.3';
+const BUILD = '2026-12-19.4';
 /* RUBRIC-START */
 const RUBRIC = [
   {
@@ -1147,7 +1158,7 @@ function admitFit(s) {
     } else parts.push('Claude doesn’t know this school’s SAT average.');
   }
   if (!pts.length) return { score: NEUTRAL, text: parts.join(' ') + ' Counts as neutral.' };
-  return { score: Math.round(pts.reduce((x, y) => x + y, 0) / pts.length), text: parts.join(' ') };
+  return { score: Math.round(pts.reduce((x, y) => x + y, 0) / pts.length), text: parts.join(' '), measured: true };
 }
 // Visual bar: the five fit bands around the school's average, the SAT middle 50%, and the student's number.
 function fitBar(kind, you, avg, p25, p75) {
@@ -1198,6 +1209,19 @@ function fitBars(s) {
   const legend = '<div class="fit-legend">' + [5, 4, 3, 2, 1].map(n => '<span><i class="fb' + n + '"></i>' + n + ' ' + FIT_WORDS[n] + '</span>').join('') +
     '<span>| average</span>' + (satShown && a.sat25 !== null && a.sat75 !== null ? '<span>&#9645; SAT middle 50%</span>' : '') + '</div>';
   return '<div class="fit-bars">' + out.join('') + legend + '</div>';
+}
+// Likely to admit = Admission fit 4 or 5 (the student's numbers are at or above the school's average).
+// Stretch = 3 or lower. Schools without averages to compare against are kept apart, not guessed.
+const GROUPS = [
+  { key: 'likely', title: 'Likely to admit', note: 'Your GPA and SAT are at or above the school’s average (Admission fit 4 or 5). Numbers are only part of the application, and at very selective schools strong numbers still aren’t a sure thing.' },
+  { key: 'stretch', title: 'Stretch', note: 'Your GPA and SAT are below the school’s average (Admission fit 3 or lower).' },
+  { key: 'unsorted', title: 'Not sorted yet', note: 'Admission averages haven’t been looked up for some of these yet. Use the yellow bar above to look them up.' },
+];
+function groupOf(s) {
+  const f = admitFit(s);
+  if (f.score === null) return null;
+  if (!f.measured) return 'unsorted';
+  return f.score >= 4 ? 'likely' : 'stretch';
 }
 function scoreOf(s, key) { return key === 'admitFit' ? admitFit(s).score : s.scores[key]; }
 function reasonOf(s, key) { return key === 'admitFit' ? admitFit(s).text : (s.explanations[key] || ''); }
@@ -1545,10 +1569,13 @@ function academicsNote() {
 function onAcademics(final) {
   const g = parseGpa($('si-gpa').value);
   const t = parseSat($('si-sat').value, final);
+  const changed = g.v !== S.student.gpa || t.v !== S.student.sat;
   S.student.gpa = g.v;
   S.student.sat = t.v;
   const err = [g.err, t.err].filter(Boolean).join(' ');
   setSiMsg(err || academicsNote(), !!err);
+  // Leaving the box fires a change event; redraw only if a number changed, so a click elsewhere isn't lost.
+  if (!changed) return;
   save(); renderBanner(); renderRanking(); renderNarrative(); renderPrintLine();
 }
 function admitMissing() { return S.schools.filter(s => !s.admit); }
@@ -1845,7 +1872,20 @@ function renderRanking() {
   if (!S.schools.length) {
     box.innerHTML = loading || '<div class="empty">No schools yet.<br>Type a college name above and click <strong>Look up school</strong> to get started.</div>';
   } else {
-    box.innerHTML = loading + ranked().map(({ s, v }, i) => schoolRow(s, v, i)).join('');
+    const list = ranked();
+    if (!hasAcademics()) {
+      box.innerHTML = loading + list.map(({ s, v }, i) => schoolRow(s, v, i)).join('');
+    } else {
+      box.innerHTML = loading + GROUPS.map(g => {
+        const rows = list.filter(({ s }) => groupOf(s) === g.key);
+        if (g.key === 'unsorted' && !rows.length) return '';
+        const note = g.key === 'unsorted' && !rows.some(({ s }) => !s.admit)
+          ? 'Claude doesn’t know these schools’ admission averages. Check each school’s Common Data Set, section C.' : g.note;
+        return '<div class="grp grp-' + g.key + '"><div class="grp-title">' + h(g.title) + '<span class="grp-count">' + plural(rows.length, 'school') + '</span></div>' +
+          '<div class="grp-note">' + h(note) + '</div></div>' +
+          (rows.length ? rows.map(({ s, v }, i) => schoolRow(s, v, i)).join('') : '<div class="grp-empty">None yet.</div>');
+      }).join('');
+    }
   }
   if (fk) { const el = box.querySelector('[data-fk="' + fk + '"]'); if (el) el.focus(); }
   renderTag();
@@ -1907,7 +1947,7 @@ async function generateNarrative() {
     personalWeights: S.personalWeights,
     customFactors: customs.map(c => ({ label: c.label, weight: c.weight })),
     schools: ranked().map(({ s, v }) => ({
-      name: s.name, total: v === null ? null : Math.round(v), scores: Object.fromEntries(KEYS.map(k => [k, scoreOf(s, k)])),
+      name: s.name, group: (GROUPS.find(g => g.key === groupOf(s)) || { title: '' }).title, total: v === null ? null : Math.round(v), scores: Object.fromEntries(KEYS.map(k => [k, scoreOf(s, k)])),
       ratings: { growth: ratingOf(s.id, 'growth'), comfort: ratingOf(s.id, 'comfort') },
       custom: customs.map(c => customOf(s.id, c.id)),
     })),
@@ -1950,12 +1990,12 @@ function downloadCSV() {
     ...PERSONAL.map(p => p.label),
     ...customs.map(c => 'Custom: ' + c.label),
     'Score (0-100)', 'Detail', 'Academic focus scored for', 'Color',
-    'Avg GPA', 'Avg SAT', 'SAT 25th', 'SAT 75th', 'Test policy'];
+    'Avg GPA', 'Avg SAT', 'SAT 25th', 'SAT 75th', 'Test policy', 'Admission group'];
   const weightRow = ['(weight)', '', '', '', '',
     ...FACTORS.flatMap(f => ['weight: ' + S.weights[f.key], '']),
     ...PERSONAL.map(p => 'weight: ' + S.personalWeights[p.key]),
     ...customs.map(c => 'weight: ' + c.weight),
-    '', '', '', '', '', '', '', '', ''];
+    '', '', '', '', '', '', '', '', '', ''];
   const rated = v => (v === null ? '' : v + ' - ' + RATING_LABELS[v]);
   const data = ranked().map(({ s, v }, i) => [i + 1, s.name, s.short, s.badge, s.note,
     ...FACTORS.flatMap(f => { const val = scoreOf(s, f.key); return [val === null ? '' : val, reasonOf(s, f.key)]; }),
@@ -1963,7 +2003,8 @@ function downloadCSV() {
     ...customs.map(c => rated(customOf(s.id, c.id))),
     v === null ? '' : Math.round(v), s.detail, s.focusMajor, s.color,
     ...(s.admit ? [s.admit.gpa === null ? '' : s.admit.gpa.toFixed(2), s.admit.satAvg ?? '', s.admit.sat25 ?? '', s.admit.sat75 ?? '', s.admit.policy || 'unknown']
-                : ['', '', '', '', 'not looked up'])]);
+                : ['', '', '', '', 'not looked up']),
+    (GROUPS.find(g => g.key === groupOf(s)) || { title: '' }).title]);
   const csv = '\uFEFF' + [header, weightRow, ...data].map(r => r.map(csvCell).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
@@ -1994,7 +2035,7 @@ const TOUR_STEPS = [
   { target: 'tour-custom', icon: '✦', pos: 'right', title: 'Add your own factors',
     body: 'Click <strong>+ Add factor</strong>, name it and set a weight. You then rate each school on it yourself. Up to three custom factors.' },
   { target: 'tour-ranking', icon: '🏆', pos: 'left', title: 'Step 4: Review the ranking',
-    body: 'Each school gets a score out of 100 that updates as you change weights. Click a school to read the reason behind every score. Rate each school yourself from 1 to 5. Until you rate one it counts as neutral, and you can change how much your own ratings count.' },
+    body: 'Each school gets a score out of 100 that updates as you change weights. Click a school to read the reason behind every score. Rate each school yourself from 1 to 5. Until you rate one it counts as neutral, and you can change how much your own ratings count. Once you enter a GPA or SAT, schools split into <strong>Likely to admit</strong> and <strong>Stretch</strong>.' },
   { target: 'narrative-section', icon: '✍️', pos: 'above', title: 'Step 5: Generate an AI narrative',
     body: 'When your schools, weights and ratings are set, click <strong>Generate summary</strong> for two short paragraphs on what rose to the top and the tradeoffs. If you change anything afterwards, the tool tells you the summary is out of date.' },
   { target: 'tour-download', icon: '⬇️', pos: 'above', title: 'Step 6: Save or share',

@@ -4,7 +4,7 @@ An AI-assisted college comparison tool for Bay School students and college couns
 
 Scores and school averages are AI estimates from Claude's general knowledge. The tool does not look up live data.
 
-Build: 2026-12-19.3
+Build: 2026-12-19.4
 
 ## Files
 
@@ -58,6 +58,7 @@ Also set a monthly spend limit for the API key in the Anthropic Console, so a mi
 - The page compares the student's numbers with those averages. Each entered score gets 1 to 5: 5 well above (SAT 60+ points or GPA 0.15+ higher), 4 at or slightly above, 3 slightly below, 2 below (SAT 60 to 150 or GPA 0.15 to 0.35 lower), 1 well below. The two are averaged, halves rounding up.
 - SAT is ignored at test-blind schools (for example the UCs). A school whose averages Claude doesn't know counts as a neutral 3.
 - Clicking a school shows a bar for GPA and for SAT: the five fit bands around the school's average, the SAT middle 50% range, and a marker for the student's number.
+- Once a GPA or SAT is entered, the ranking splits into two sections, each ranked by overall score: **Likely to admit** (Admission fit 4 or 5, numbers at or above the school's average) and **Stretch** (3 or lower). Schools with no averages to compare against go in a third section, "Not sorted yet". The CSV has an "Admission group" column.
 - The factor does not count at all until the student enters a GPA or SAT.
 - Schools added before this build have no averages. When a GPA or SAT is entered, a yellow bar offers "Look up admission averages", which fetches only those figures.
 - The student's GPA and SAT never leave the browser. The narrative receives only the 1 to 5 Admission fit score.
