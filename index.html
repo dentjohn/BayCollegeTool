@@ -81,6 +81,16 @@
   .si-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end; }
   .si-msg { font-size:12px; color:var(--t3); margin-top:8px; min-height:1px; }
   .si-msg.err { color:var(--rd-t); }
+  .si-wide { grid-column:1 / -1; }
+  .si-opt { text-transform:none; letter-spacing:0; font-weight:400; }
+  .size-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .size-chip { display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:5px 12px; border-radius:var(--rs); border:0.5px solid var(--bd2); background:var(--inp); color:var(--t1); cursor:pointer; text-align:left; transition:all .15s; }
+  .size-chip:hover { border-color:var(--ac); }
+  .size-chip.active { background:var(--acl); border-color:var(--ac); color:var(--ac); }
+  .size-chip:disabled { opacity:.45; cursor:not-allowed; border-color:var(--bd2); }
+  .sz-l { font-size:13px; font-weight:600; }
+  .sz-r { font-size:11px; color:var(--t3); }
+  .size-chip.active .sz-r { color:var(--ac); }
   .banner { display:none; margin-top:1rem; padding:10px 14px; background:var(--warn-bg); border:0.5px solid var(--warn-bd); border-radius:var(--rs); font-size:13px; color:var(--warn-t); align-items:center; gap:10px; flex-wrap:wrap; }
   .banner.show { display:flex; }
   .banner .btn { background:var(--warn-t); color:var(--warn-bg); border-color:var(--warn-t); }
@@ -404,10 +414,6 @@
         <label class="si-label" for="si-year">Graduation year</label>
         <select class="si-input" id="si-year" onchange="onYearChange()"></select>
       </div>
-      <div class="si-field" id="tour-size">
-        <label class="si-label" for="si-size">Preferred school size</label>
-        <select class="si-input" id="si-size" onchange="onSizeChange()"></select>
-      </div>
       <div class="si-pair" id="tour-scores">
         <div class="si-field">
           <label class="si-label" for="si-gpa">GPA (unweighted)</label>
@@ -417,6 +423,10 @@
           <label class="si-label" for="si-sat">SAT total</label>
           <input class="si-input" type="text" inputmode="numeric" id="si-sat" placeholder="e.g. 1420" maxlength="4" autocomplete="off" oninput="onAcademics(false)" onchange="onAcademics(true)">
         </div>
+      </div>
+      <div class="si-field si-wide" id="tour-size">
+        <span class="si-label" id="si-size-lbl">Preferred school size <span class="si-opt" id="si-size-note"></span></span>
+        <div class="size-chips" id="si-size" role="group" aria-labelledby="si-size-lbl"></div>
       </div>
     </div>
     <div class="si-msg" id="si-msg" role="status" aria-live="polite"></div>
@@ -531,7 +541,7 @@
 'use strict';
 /* ═════════ Settings ═════════
    BUILD and RUBRIC must match netlify/functions/claude-proxy.js. Upload both files together. */
-const BUILD = '2026-12-20.1';
+const BUILD = '2026-12-20.2';
 /* RUBRIC-START */
 const RUBRIC = [
   {
@@ -708,8 +718,9 @@ const RUBRIC = [
     "key": "sizeFit",
     "label": "School size match",
     "local": true,
-    "considers": "How close the school's undergraduate enrollment is to the Preferred school size chosen in Student Info. Schools are placed in five sizes by number of undergraduates: very small (under 2,000), small (2,000 to 5,000), medium (5,000 to 15,000), large (15,000 to 30,000) and very large (over 30,000). The score drops one point for each size away from your choice. This factor does not count until you choose a size. Enrollment figures are AI estimates and leave out graduate students.",
+    "considers": "How close the school's undergraduate enrollment is to the Preferred school size chosen in Student Info, where you can pick up to three sizes. Schools are placed in five sizes by number of undergraduates: very small (under 2,000), small (2,000 to 5,000), medium (5,000 to 15,000), large (15,000 to 30,000) and very large (over 30,000). A school in any size you picked scores 5, and the score drops one point for each size away from your nearest pick. This factor does not count until you pick a size. Enrollment figures are AI estimates and leave out graduate students.",
     "verify": "the school's Common Data Set, section B1, or NCES College Navigator",
+    "maxChoices": 3,
     "sizes": [
       { "label": "Very small", "range": "under 2,000", "min": 0 },
       { "label": "Small", "range": "2,000 to 5,000", "min": 2000 },
@@ -720,11 +731,11 @@ const RUBRIC = [
     "scale": [
       [
         "5",
-        "The size you chose"
+        "A size you picked"
       ],
       [
         "4",
-        "One size away, such as small or large when you chose medium"
+        "One size away from your nearest pick, such as small or large when you picked medium"
       ],
       [
         "3",
@@ -736,7 +747,7 @@ const RUBRIC = [
       ],
       [
         "1",
-        "Four sizes away: very small when you chose very large, or the reverse"
+        "Four sizes away: very small when you picked only very large, or the reverse"
       ]
     ]
   },
@@ -944,7 +955,9 @@ const KEYS = FACTORS.map(f => f.key);
 // Claude scores these. "local" factors (Admission fit, School size match) are worked out on this page.
 const AI_KEYS = FACTORS.filter(f => !f.local).map(f => f.key);
 const ADMIT = FACTORS.find(f => f.key === 'admitFit');
-const SIZES = FACTORS.find(f => f.key === 'sizeFit').sizes;      // five sizes, smallest first: {label, range, min}
+const SIZE = FACTORS.find(f => f.key === 'sizeFit');
+const SIZES = SIZE.sizes;                                        // five sizes, smallest first: {label, range, min}
+const SIZE_MAX = SIZE.maxChoices;                                // how many sizes a student can pick
 const GAP_WORDS = ['', 'one size', 'two sizes', 'three sizes', 'four sizes'];
 const TIP_HEAD = { admitFit: 'Your GPA and SAT vs. AI-estimated school averages', sizeFit: 'Your preferred size vs. AI-estimated enrollment' };
 const FIT_WORDS = ['', 'well below average', 'below average', 'slightly below average', 'at or above average', 'well above average'];
@@ -990,7 +1003,7 @@ function freshState() {
     ratings: {},                              // schoolId -> {growth:1-5, comfort:1-5}
     customFactors: [],                        // {id,label,weight}
     customScores: {},                         // schoolId -> {customFactorId:1-5}
-    student: { name: '', major: '', year: '', size: null, gpa: null, sat: null },   // size = position in SIZES; gpa/sat stay in this browser
+    student: { name: '', major: '', year: '', sizes: [], gpa: null, sat: null },   // sizes = up to SIZE_MAX positions in SIZES; gpa/sat stay in this browser
     activePreset: 0,
     narrative: null,                          // {paragraphs:[...], sig, at}
     nextSchoolId: 1,
@@ -1085,6 +1098,12 @@ function cleanSize(z) {
   const n = numIn(z.undergrads, 50, 200000);
   return { undergrads: n === null ? null : n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n / 10) * 10 };
 }
+// The student's preferred sizes: up to SIZE_MAX positions in SIZES, smallest first, no repeats.
+function cleanSizes(list) {
+  const picked = (Array.isArray(list) ? list : []).map(v => clampInt(v, 0, SIZES.length - 1)).filter(v => v !== null);
+  return [...new Set(picked)].sort((a, b) => a - b).slice(0, SIZE_MAX);
+}
+function orList(words) { return words.length < 2 ? words.join('') : words.slice(0, -1).join(', ') + ' or ' + words[words.length - 1]; }
 // Student's own numbers. Returns {v} or {v:null, err}.
 function parseGpa(text) {
   const t = String(text || '').trim();
@@ -1163,7 +1182,7 @@ function load() {
     name: str(ds.name, 60),
     major: MAJOR_SET.has(ds.major) ? ds.major : '',
     year: /^\d{4}$/.test(String(ds.year || '')) ? String(ds.year) : '',
-    size: clampInt(ds.size, 0, SIZES.length - 1),
+    sizes: cleanSizes(Array.isArray(ds.sizes) ? ds.sizes : [ds.size]),     // build 2026-12-20.1 saved a single "size"
     gpa: parseGpa(ds.gpa == null ? '' : String(ds.gpa)).v,
     sat: parseSat(ds.sat == null ? '' : String(ds.sat), true).v,
   };
@@ -1279,25 +1298,29 @@ function groupOf(s) {
   if (!f.measured) return 'unsorted';
   return f.score >= 4 ? 'likely' : 'stretch';
 }
-// School size match: the school's undergraduate enrollment is placed in one of the five SIZES, and the
-// score drops one point for each size away from the student's choice. Not counted until a size is chosen.
+// School size match: the school's undergraduate enrollment is placed in one of the five SIZES. A size the
+// student picked scores 5, and the score drops one point for each size away from the nearest pick.
+// Not counted until a size is picked.
 function sizeBand(n) {
   let b = 0;
   SIZES.forEach((z, i) => { if (n >= z.min) b = i; });
   return b;
 }
 function sizeFit(s) {
-  const want = S.student.size, z = s.size;
+  const want = S.student.sizes, z = s.size;
   const known = !!z && z.undergrads !== null;
   const b = known ? sizeBand(z.undergrads) : null;
   const what = known ? 'About ' + z.undergrads.toLocaleString('en-US') + ' undergraduates, which is ' + SIZES[b].label.toLowerCase() + ' (' + SIZES[b].range + ').' : '';
-  if (want === null) return { score: null, text: (what ? what + ' ' : '') + 'Not counted yet. Choose a Preferred school size in Student info to use this factor.' };
+  if (!want.length) return { score: null, text: (what ? what + ' ' : '') + 'Not counted yet. Pick a Preferred school size in Student info to use this factor.' };
   if (!z) return { score: NEUTRAL, text: 'This school’s size hasn’t been looked up yet, so this counts as neutral for now.' };
   if (!known) return { score: NEUTRAL, text: 'Claude doesn’t know this school’s undergraduate enrollment, so this counts as neutral.' };
-  const gap = Math.abs(b - want);
+  const near = want.reduce((best, w) => (Math.abs(b - w) < Math.abs(b - best) ? w : best), want[0]);
+  const gap = Math.abs(b - near), many = want.length > 1;
   return {
     score: Math.max(1, 5 - gap),
-    text: what + (gap ? ' That is ' + GAP_WORDS[gap] + ' away from your choice of ' + SIZES[want].label.toLowerCase() + '.' : ' That is the size you chose.'),
+    text: what + (gap
+      ? ' That is ' + GAP_WORDS[gap] + ' away from ' + (many ? 'your nearest pick, ' : 'your pick of ') + SIZES[near].label.toLowerCase() + '.'
+      : (many ? ' That is one of the sizes you picked.' : ' That is the size you picked.')),
   };
 }
 const LOCAL = { admitFit, sizeFit };                  // factors worked out on this page
@@ -1694,8 +1717,11 @@ async function lookupAdmit() {
   else if (failed.length) admitNote = 'Couldn’t look up ' + failed.join(', ') + '. Click the button to try again.';
   renderBanner();
 }
-function onSizeChange() {
-  S.student.size = clampInt($('si-size').value, 0, SIZES.length - 1);
+function toggleSize(i) {
+  const cur = S.student.sizes;
+  if (cur.includes(i)) S.student.sizes = cur.filter(x => x !== i);
+  else if (cur.length < SIZE_MAX) S.student.sizes = cleanSizes(cur.concat(i));
+  else return;
   sizeNote = '';
   save(); renderAll();
 }
@@ -1841,8 +1867,6 @@ function buildStudentFields() {
   for (let y = first; y < first + 8; y++) years.push(String(y));
   if (S.student.year && !years.includes(S.student.year)) years.unshift(S.student.year);
   $('si-year').innerHTML = '<option value="">— Select year —</option>' + years.map(y => '<option value="' + y + '">' + y + '</option>').join('');
-  $('si-size').innerHTML = '<option value="">— No preference —</option>' + SIZES.map((z, i) =>
-    '<option value="' + i + '">' + h(z.label + ': ' + z.range) + '</option>').join('');
 }
 function renderStudent() {
   const name = $('si-name');
@@ -1851,9 +1875,7 @@ function renderStudent() {
   if (major.value !== S.student.major) major.value = S.student.major;
   const year = $('si-year');
   if (year.value !== S.student.year) year.value = S.student.year;
-  const size = $('si-size');
-  const sizeValue = S.student.size === null ? '' : String(S.student.size);
-  if (size.value !== sizeValue) size.value = sizeValue;
+  renderSizeChips();
   const gpa = $('si-gpa');
   if (document.activeElement !== gpa && parseGpa(gpa.value).v !== S.student.gpa) gpa.value = S.student.gpa === null ? '' : S.student.gpa.toFixed(2);
   const sat = $('si-sat');
@@ -1861,12 +1883,28 @@ function renderStudent() {
   const msg = $('si-msg');
   if (!msg.classList.contains('err')) setSiMsg(academicsNote());
 }
+// Five buttons, one per size. Up to SIZE_MAX can be on; at the limit the others are switched off until one is unpicked.
+function renderSizeChips() {
+  const box = $('si-size');
+  const active = document.activeElement;
+  const fk = active && box.contains(active) && active.dataset ? active.dataset.fk : null;
+  const n = S.student.sizes.length, full = n >= SIZE_MAX;
+  box.innerHTML = SIZES.map((z, i) => {
+    const on = S.student.sizes.includes(i);
+    return '<button type="button" class="size-chip' + (on ? ' active' : '') + '" data-fk="sz' + i + '" aria-pressed="' + on + '"' +
+      (full && !on ? ' disabled title="Unpick a size to choose another"' : '') + ' onclick="toggleSize(' + i + ')">' +
+      '<span class="sz-l">' + h(z.label) + '</span><span class="sz-r">' + h(z.range.charAt(0).toUpperCase() + z.range.slice(1)) + '</span></button>';
+  }).join('');
+  $('si-size-note').textContent = full ? '(' + n + ' picked, the most allowed. Unpick one to change.)'
+    : '(by undergraduates. Pick up to ' + SIZE_MAX + ', or none to leave size out.)';
+  if (fk) { const el = box.querySelector('[data-fk="' + fk + '"]'); if (el && !el.disabled) el.focus(); }
+}
 function renderPrintLine() {
   const parts = [];
   if (S.student.name) parts.push(S.student.name);
   if (S.student.major) parts.push(S.student.major);
   if (S.student.year) parts.push('Class of ' + S.student.year);
-  if (S.student.size !== null) parts.push('Prefers a ' + SIZES[S.student.size].label.toLowerCase() + ' school');
+  if (S.student.sizes.length) parts.push('Preferred size: ' + orList(S.student.sizes.map(i => SIZES[i].label.toLowerCase())));
   if (S.student.gpa !== null) parts.push('GPA ' + S.student.gpa.toFixed(2));
   if (S.student.sat !== null) parts.push('SAT ' + S.student.sat);
   $('print-student').textContent = parts.length ? parts.join('  ·  ') : 'Student info not entered';
@@ -1896,7 +1934,7 @@ function renderAdmitBanner() {
 }
 function renderSizeBanner() {
   const missing = sizeMissing();
-  const show = S.student.size !== null && missing.length > 0;
+  const show = S.student.sizes.length > 0 && missing.length > 0;
   $('size-banner').classList.toggle('show', show);
   if (!show) return;
   const which = missing.length === S.schools.length && missing.length > 1 ? 'Your schools don’t' : plural(missing.length, 'school') + (missing.length === 1 ? ' doesn’t' : ' don’t');
@@ -2043,7 +2081,7 @@ function renderAll() {
 function narrativeSig() {
   const customs = activeCustom();
   return hash(JSON.stringify([
-    S.student.major, S.student.year, S.student.size, S.weights, S.personalWeights, customs.map(c => [c.label, c.weight]),
+    S.student.major, S.student.year, S.student.sizes, S.weights, S.personalWeights, customs.map(c => [c.label, c.weight]),
     ranked().map(({ s }) => [s.name, KEYS.map(k => scoreOf(s, k)), ratingOf(s.id, 'growth'), ratingOf(s.id, 'comfort'), customs.map(c => customOf(s.id, c.id))]),
   ]));
 }
@@ -2080,7 +2118,7 @@ async function generateNarrative() {
     action: 'narrative',
     major: S.student.major,
     gradYear: S.student.year,
-    sizePref: S.student.size === null ? '' : SIZES[S.student.size].label,
+    sizePref: S.student.sizes.map(i => SIZES[i].label),
     weights: S.weights,
     personalWeights: S.personalWeights,
     customFactors: customs.map(c => ({ label: c.label, weight: c.weight })),
@@ -2160,7 +2198,7 @@ const TOUR_STEPS = [
   { target: null, icon: '🎓', pos: 'center', title: 'Welcome to the Bay College Decision Tool',
     body: 'This quick tour shows how to compare colleges side by side and find your best fit. It takes about two minutes.' },
   { target: 'tour-student', icon: '👤', pos: 'below', title: 'Step 1: Enter your student info',
-    body: 'Enter the student’s name, graduation year and <strong>Academic focus</strong>. Pick the major before adding schools, because it shapes one of the scores. If size matters to you, choose a <strong>Preferred school size</strong> too.' },
+    body: 'Enter the student’s name, graduation year and <strong>Academic focus</strong>. Pick the major before adding schools, because it shapes one of the scores. If size matters to you, pick up to ' + SIZE_MAX + ' sizes under <strong>Preferred school size</strong> too.' },
   { target: 'tour-scores', icon: '📈', pos: 'below', title: 'GPA and SAT set Admission fit',
     body: 'Enter an unweighted GPA, an SAT total, or both. Each school then gets an <strong>Admission fit</strong> score: higher when your numbers are at or above the school’s average. The averages are AI estimates, and your numbers stay in this browser.' },
   { target: 'tour-major', icon: '🎯', pos: 'below', title: 'Academic focus shapes one score',

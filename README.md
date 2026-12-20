@@ -1,10 +1,10 @@
 # Bay College Decision Tool
 
-An AI-assisted college comparison tool for Bay School students and college counselors. Add schools by name, and Claude estimates a 1 to 5 score on 12 factors with a one-sentence reason for each. Two more factors are worked out on the page from the student's own choices: Admission fit compares the student's GPA and SAT with each school's averages, and School size match compares each school's undergraduate enrollment with the size the student prefers. Students set weights, add their own ratings, and can generate a short narrative summary.
+An AI-assisted college comparison tool for Bay School students and college counselors. Add schools by name, and Claude estimates a 1 to 5 score on 12 factors with a one-sentence reason for each. Two more factors are worked out on the page from the student's own choices: Admission fit compares the student's GPA and SAT with each school's averages, and School size match compares each school's undergraduate enrollment with the sizes the student prefers. Students set weights, add their own ratings, and can generate a short narrative summary.
 
 Scores, school averages and enrollment figures are AI estimates from Claude's general knowledge. The tool does not look up live data.
 
-Build: 2026-12-20.1
+Build: 2026-12-20.2
 
 ## Files
 
@@ -26,7 +26,7 @@ Build: 2026-12-20.1
 2. Replace `netlify/functions/claude-proxy.js`.
 3. Replace `README.md` (optional).
 4. Netlify redeploys on its own in about a minute.
-5. Open the site, enter a GPA, choose a Preferred school size, add one school, and click it. Confirm it has a score out of 100, an Admission fit reason and a School size match reason.
+5. Open the site, enter a GPA, pick a Preferred school size, add one school, and click it. Confirm it has a score out of 100, an Admission fit reason and a School size match reason.
 
 `netlify.toml` has not changed.
 
@@ -65,7 +65,7 @@ Also set a monthly spend limit for the API key in the Anthropic Console, so a mi
 
 ### School size match (undergraduate enrollment)
 
-- The student chooses a Preferred school size in Student info. There are five sizes, by number of undergraduates:
+- The student picks up to three sizes under Preferred school size in Student info. There are five sizes, by number of undergraduates:
 
   | Size | Undergraduates | Typical examples |
   |------|----------------|------------------|
@@ -77,12 +77,12 @@ Also set a monthly spend limit for the API key in the Anthropic Console, so a mi
 
   The 5,000 and 15,000 cut-offs follow College Board's BigFuture, which calls a school small under 5,000 students and large over 15,000. The 2,000 line separates the small liberal arts colleges, and the 30,000 line separates the biggest state flagships from other large schools.
 - When a school is looked up, Claude also reports its approximate undergraduate enrollment. The page rounds it (to the nearest 100) and places the school in a size.
-- The score is 5 when the school is the size the student chose, and drops one point for each size away: 4 one size away, 3 two away, 2 three away, 1 four away. A school whose enrollment Claude doesn't know counts as a neutral 3.
-- The factor does not count at all until the student chooses a size. The reason line still shows each school's enrollment and size.
-- Schools added before this build have no enrollment figure. When a size is chosen, a yellow bar offers "Look up school sizes", which fetches only that figure.
+- The score is 5 when the school is a size the student picked, and drops one point for each size away from the nearest pick: 4 one size away, 3 two away, 2 three away, 1 four away. Picking more sizes gives more schools a 5, so the factor separates schools less. A school whose enrollment Claude doesn't know counts as a neutral 3.
+- The factor does not count at all until the student picks a size. The reason line still shows each school's enrollment and size.
+- Schools added before build 2026-12-20.1 have no enrollment figure. When a size is picked, a yellow bar offers "Look up school sizes", which fetches only that figure.
 - Graduate students are left out. A school just either side of a cut-off can land in either size, because the figure is an estimate.
 
-The scoring guide (what each factor considers and its 1 to 5 scale) is the `RUBRIC` list. It appears once in `index.html` and once in `claude-proxy.js`, and the two copies must be identical. Admission fit and School size match are marked `local` there: the service does not ask Claude to score them. Admission fit's cut-off points (`bands`) and the five sizes (`sizes`) sit next to their scales, so changing a cut-off is a one-line edit made in both files. `scoring_glossary.docx` does not yet include Admission fit or School size match.
+The scoring guide (what each factor considers and its 1 to 5 scale) is the `RUBRIC` list. It appears once in `index.html` and once in `claude-proxy.js`, and the two copies must be identical. Admission fit and School size match are marked `local` there: the service does not ask Claude to score them. Admission fit's cut-off points (`bands`), the five sizes (`sizes`) and the number a student can pick (`maxChoices`) sit next to their scales, so changing one is a one-line edit made in both files. `scoring_glossary.docx` does not yet include Admission fit or School size match.
 
 ## What the service accepts
 
@@ -92,14 +92,14 @@ The page never sends a prompt. It sends one of five requests, and the service wr
 - `focus`: a school name and a major (re-scores Academic focus only)
 - `admit`: a school name (admission averages only)
 - `size`: a school name (undergraduate enrollment only)
-- `narrative`: the weights, scores and ratings already on the page, and the preferred size as a label such as "Medium"
+- `narrative`: the weights, scores and ratings already on the page, and the preferred sizes as labels such as "Medium"
 
 Names are cut to 120 characters, answer length is fixed by the service, and requests from other websites are refused. The student's name, GPA and SAT are never sent; the page fills the name into the narrative locally.
 
 ## Where data lives
 
-- The list, weights, ratings, preferred size, GPA, SAT and narrative are saved in the browser (localStorage) on that one computer. "Start over" erases them.
-- "Download results as CSV" saves everything except the student's name, GPA, SAT and preferred size, and can be loaded back with "Upload CSV" without new lookups. Each school's enrollment is in an "Undergraduates" column. Results files from earlier builds still load; their schools get the "Look up admission averages" and "Look up school sizes" bars.
+- The list, weights, ratings, preferred sizes, GPA, SAT and narrative are saved in the browser (localStorage) on that one computer. "Start over" erases them.
+- "Download results as CSV" saves everything except the student's name, GPA, SAT and preferred sizes, and can be loaded back with "Upload CSV" without new lookups. Each school's enrollment is in an "Undergraduates" column. Results files from earlier builds still load; their schools get the "Look up admission averages" and "Look up school sizes" bars.
 - Nothing is stored on a server.
 
 ## Known limits
