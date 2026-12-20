@@ -1,103 +1,88 @@
 # Bay College Decision Tool
 
-An AI-powered college comparison tool built for Bay School college counselors and students. Add schools by name, Claude automatically researches and scores each one across 12 factors, and students can adjust weights, add personal ratings, and generate an AI narrative summary.
+An AI-assisted college comparison tool for Bay School students and college counselors. Add schools by name, and Claude estimates a 1 to 5 score on 12 factors with a one-sentence reason for each. A 13th factor, Admission fit, compares the student's own GPA and SAT with each school's averages. Students set weights, add their own ratings, and can generate a short narrative summary.
 
----
+Scores and school averages are AI estimates from Claude's general knowledge. The tool does not look up live data.
 
-## File Structure
+Build: 2026-12-19.2
+
+## Files
 
 ```
 /
-├── index.html                        # Full frontend (single file)
-├── netlify.toml                      # Netlify routing config
-├── package.json                      # Project metadata
+├── index.html                        # The whole page (single file)
+├── netlify.toml                      # Netlify routing config (unchanged)
 ├── README.md                         # This file
 └── netlify/
     └── functions/
-        └── claude-proxy.js           # Serverless proxy to Anthropic API
+        └── claude-proxy.js           # Scoring service: writes the prompts and calls Anthropic
 ```
 
----
+`index.html` and `claude-proxy.js` belong together. Each carries the same build date and the same scoring guide. Always upload both from the same build. If they don't match, the page shows a red note saying so.
 
-## Setup Instructions (Start to Finish)
+## Updating the live site
 
-### 1. Create a GitHub Repository
+1. In the GitHub repo, replace `index.html` at the root.
+2. Replace `netlify/functions/claude-proxy.js`.
+3. Replace `README.md` (optional).
+4. Netlify redeploys on its own in about a minute.
+5. Open the site, enter a GPA, add one school, and confirm it appears with a score out of 100 and an Admission fit reason when you click it.
 
-1. Go to [github.com](https://github.com) and sign in
-2. Click **New repository**
-3. Name it (e.g. `bay-college-decision-tool`)
-4. Set it to **Private**
-5. Click **Create repository**
+`netlify.toml` has not changed.
 
-### 2. Upload the Files
+## Netlify settings
 
-Upload the following files maintaining the exact folder structure:
+Site configuration > Environment variables:
 
-| File | Location in repo |
-|------|-----------------|
-| `index.html` | root `/` |
-| `netlify.toml` | root `/` |
-| `package.json` | root `/` |
-| `README.md` | root `/` |
-| `claude-proxy.js` | `netlify/functions/` |
+| Variable | Required | What it does |
+|----------|----------|--------------|
+| `ANTHROPIC_API_KEY` | Yes | The Anthropic API key (`sk-ant-...`). |
+| `ANTHROPIC_MODEL` | No | The Claude model to use. Defaults to `claude-sonnet-5-5`. |
 
-**To upload via GitHub web interface:**
-1. Drag and drop `index.html`, `netlify.toml`, `package.json`, `README.md` into the root
-2. For the proxy: click **Add file → Create new file**, type `netlify/functions/claude-proxy.js` as the filename (GitHub will auto-create the folders), then paste the contents
+When Anthropic retires a model, lookups stop with the message "The AI model this tool uses is no longer available." To fix it, set `ANTHROPIC_MODEL` to a current model ID from Anthropic's models page and redeploy. No code change is needed. The retirement schedule is at https://platform.claude.com/docs/en/about-claude/model-deprecations.
 
-### 3. Deploy to Netlify
+Also set a monthly spend limit for the API key in the Anthropic Console, so a mistake or misuse cannot run up a bill.
 
-1. Go to [app.netlify.com](https://app.netlify.com) and sign in
-2. Click **Add new site → Import an existing project**
-3. Choose **GitHub** and authorize Netlify
-4. Select your repository
-5. Build settings are detected automatically from `netlify.toml` — leave everything as-is
-6. Click **Deploy site**
+## How scoring works
 
-### 4. Add Your Anthropic API Key
+- Each school's overall score is the weighted average of every factor (1 to 5), shown from 0 to 100.
+- The student's own ratings and custom factors count like any other factor. An unrated one counts as a neutral 3.
+- "4-yr grad rate" and "Close to home" are placed on the scale by the service from the figure Claude reports, so the score always matches the stated reason.
+- Changing the major updates only "Academic focus match". Other scores are left alone.
+- The student is assumed to live in San Francisco and to be a California resident.
 
-1. In Netlify: go to **Site configuration → Environment variables**
-2. Click **Add a variable**
-3. Key: `ANTHROPIC_API_KEY`
-4. Value: your Anthropic API key (starts with `sk-ant-...`)
-5. Click **Save**
-6. Go to **Deploys → Trigger deploy → Deploy site** to redeploy with the key active
+### Admission fit (GPA and SAT)
 
-### 5. Verify It Works
+- The student enters an unweighted GPA (0 to 4.0), an SAT total (400 to 1600), or both, in Student info.
+- When a school is looked up, Claude also reports its average GPA, average SAT, middle 50% SAT range and test policy (required, optional or test-blind).
+- The page compares the student's numbers with those averages. Each entered score gets 1 to 5: 5 well above (SAT 60+ points or GPA 0.15+ higher), 4 at or slightly above, 3 slightly below, 2 below (SAT 60 to 150 or GPA 0.15 to 0.35 lower), 1 well below. The two are averaged, halves rounding up.
+- SAT is ignored at test-blind schools (for example the UCs). A school whose averages Claude doesn't know counts as a neutral 3.
+- The factor does not count at all until the student enters a GPA or SAT.
+- Schools added before this build have no averages. When a GPA or SAT is entered, a yellow bar offers "Look up admission averages", which fetches only those figures.
+- The student's GPA and SAT never leave the browser. The narrative receives only the 1 to 5 Admission fit score.
 
-1. Open your Netlify site URL
-2. Enter a student name and select an Academic Focus
-3. Type a college name and click **Look up school**
-4. The school should appear in the ranking panel within 10–15 seconds
+The scoring guide (what each factor considers and its 1 to 5 scale) is the `RUBRIC` list. It appears once in `index.html` and once in `claude-proxy.js`, and the two copies must be identical. Admission fit is marked `local` there: the service does not ask Claude to score it, and its cut-off points (`bands`) sit next to its scale. `scoring_glossary.docx` does not yet include Admission fit.
 
----
+## What the service accepts
 
-## Features
+The page never sends a prompt. It sends one of four requests, and the service writes the prompt itself:
 
-- **12 AI-scored factors** per school including Learning Services and Academic Focus Match
-- **Personalized scoring** — Academic Focus dropdown tailors program strength scores to the student's major
-- **Factor weight sliders** with hover tooltips explaining each score's methodology
-- **Custom factors** — add up to 3 family-defined factors with custom weights
-- **Personal ratings** — students rate each school on gut feel (growth potential, comfort)
-- **CSV upload** — batch-load schools from a simple names-only CSV
-- **AI Narrative** — generates a counselor-style 2-paragraph summary of results
-- **Download CSV** — full export with scores, explanations, weights, and ratings
-- **Save as PDF** — clean print layout for sharing with family or counselors
-- **Guided tour** — 10-step interactive walkthrough built into the tool
+- `score`: a school name and a major
+- `focus`: a school name and a major (re-scores Academic focus only)
+- `admit`: a school name (admission averages only)
+- `narrative`: the weights, scores and ratings already on the page
 
----
+Names are cut to 120 characters, answer length is fixed by the service, and requests from other websites are refused. The student's name, GPA and SAT are never sent; the page fills the name into the narrative locally.
 
-## Environment Variables
+## Where data lives
 
-| Variable | Description |
-|----------|-------------|
-| `ANTHROPIC_API_KEY` | Your Anthropic API key (`sk-ant-...`) |
+- The list, weights, ratings, GPA, SAT and narrative are saved in the browser (localStorage) on that one computer. "Start over" erases them.
+- "Download results as CSV" saves everything except the student's name, GPA and SAT, and can be loaded back with "Upload CSV" without new lookups. Results files from earlier builds still load; their schools get the "Look up admission averages" bar.
+- Nothing is stored on a server.
 
----
+## Known limits
 
-## Notes
-
-- No database or backend storage — all data lives in the browser session
-- The Anthropic API key is never exposed to the browser — all API calls go through the Netlify serverless proxy
-- AI-generated scores are approximations for comparison purposes only
-- Always verify data directly with institutions before making college decisions
+- Scores and averages come from the model's memory and can be out of date or wrong. The tap/hover text on each factor says where to verify it (for Admission fit, the school's Common Data Set, section C).
+- At test-optional schools the published SAT average covers only students who sent scores, so it runs high.
+- A lookup must finish within Netlify's 30-second function limit. If Claude is slow, the page says so and the lookup can be retried.
+- Saved work does not follow the student to another browser or computer. Use the CSV for that.
