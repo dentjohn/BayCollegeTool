@@ -15,7 +15,7 @@
 
 const https = require('https');
 
-const BUILD = '2026-12-19.2';
+const BUILD = '2026-12-19.3';
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const DEADLINE_MS = 26500; // Netlify stops a function at 30 seconds
 const HOME = 'San Francisco, California';

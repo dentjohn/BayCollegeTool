@@ -22,6 +22,7 @@
     --nar-bg:#F0FDF4; --nar-bd:#86EFAC; --nar-t:#166534; --nar-btn:#DCFCE7;
     --warn-bg:#FEF9C3; --warn-bd:#EAB308; --warn-t:#713f12;
     --gold:#f5c842; --gold-bd:#c9a020; --gold-t:#5a3800; --gold-soft:#ffe066; --gold-txt:#7a5200;
+    --fb1:#f4c7c3; --fb2:#f8dcc0; --fb3:#f6ebbd; --fb4:#d4ecc4; --fb5:#a9dc93; --fb-mark:#1a1a18; --fb-avg:#55544f;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -37,6 +38,7 @@
       --nar-bg:#13261b; --nar-bd:#2f6b45; --nar-t:#9be3b4; --nar-btn:#1c3a28;
       --warn-bg:#3a3008; --warn-bd:#8a7312; --warn-t:#f5df8a;
       --gold:#7a5500; --gold-bd:#c9a020; --gold-t:#ffe066; --gold-soft:#4a3200; --gold-txt:#e9b84a;
+      --fb1:#5a2320; --fb2:#5a3a1c; --fb3:#4f4519; --fb4:#2c4a22; --fb5:#2f6a1f; --fb-mark:#f0ede8; --fb-avg:#bbb9b3;
     }
   }
   body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; background:var(--bg3); color:var(--t1); min-height:100vh; padding:2rem 1rem 4rem; line-height:1.5; }
@@ -224,6 +226,23 @@
   .dr-n { color:var(--t2); font-weight:600; }
   .dr-e { flex:1 1 240px; color:var(--t2); }
   .dr-x { color:var(--am-t); }
+  /* admission fit bars */
+  .fit-bars { display:flex; flex-direction:column; gap:14px; margin-top:10px; max-width:420px; }
+  .fit-bar { position:relative; padding-top:20px; }
+  .fit-name { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--t3); margin-bottom:2px; }
+  .fit-track { position:relative; height:12px; border-radius:3px; overflow:hidden; display:flex; box-shadow:inset 0 0 0 0.5px var(--bd2); }
+  .fit-seg { height:100%; }
+  .fb1 { background:var(--fb1); } .fb2 { background:var(--fb2); } .fb3 { background:var(--fb3); } .fb4 { background:var(--fb4); } .fb5 { background:var(--fb5); }
+  .fit-mid { position:absolute; top:-4px; height:20px; border:1.5px solid var(--fb-avg); border-radius:3px; pointer-events:none; }
+  .fit-avg { position:absolute; top:-4px; width:2px; height:20px; background:var(--fb-avg); transform:translateX(-1px); }
+  .fit-you { position:absolute; top:-3px; width:12px; height:18px; transform:translateX(-6px); background:var(--fb-mark); border:2px solid var(--bg); border-radius:3px; }
+  .fit-you-lbl { position:absolute; top:0; font-size:11px; font-weight:700; color:var(--t1); white-space:nowrap; transform:translateX(-50%); }
+  .fit-you-lbl.l { transform:none; } .fit-you-lbl.r { transform:translateX(-100%); }
+  .fit-axis { position:relative; height:16px; font-size:10.5px; color:var(--t3); margin-top:3px; }
+  .fit-axis span { position:absolute; top:0; white-space:nowrap; transform:translateX(-50%); }
+  .fit-axis .l { transform:none; } .fit-axis .r { transform:translateX(-100%); }
+  .fit-legend { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:10.5px; color:var(--t3); }
+  .fit-legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:3px; vertical-align:-1px; box-shadow:inset 0 0 0 0.5px var(--bd2); }
   .detail-foot { font-size:11px; color:var(--t3); font-style:italic; margin-top:6px; }
   @media (max-width:520px) { .detail-panel { padding-left:8px; } }
 
@@ -493,7 +512,7 @@
 'use strict';
 /* ═════════ Settings ═════════
    BUILD and RUBRIC must match netlify/functions/claude-proxy.js. Upload both files together. */
-const BUILD = '2026-12-19.2';
+const BUILD = '2026-12-19.3';
 /* RUBRIC-START */
 const RUBRIC = [
   {
@@ -1130,6 +1149,56 @@ function admitFit(s) {
   if (!pts.length) return { score: NEUTRAL, text: parts.join(' ') + ' Counts as neutral.' };
   return { score: Math.round(pts.reduce((x, y) => x + y, 0) / pts.length), text: parts.join(' ') };
 }
+// Visual bar: the five fit bands around the school's average, the SAT middle 50%, and the student's number.
+function fitBar(kind, you, avg, p25, p75) {
+  const isSat = kind === 'sat';
+  const cuts = ADMIT.bands[kind];                     // lower edges of bands 5, 4, 3, 2, relative to the average
+  const fmt = v => isSat ? String(Math.round(v)) : v.toFixed(2);
+  const pts = [you, avg, avg + cuts[0], avg + cuts[3]];
+  if (p25 !== null && p75 !== null) pts.push(p25, p75);
+  const pad = isSat ? 60 : 0.15, minSpan = isSat ? 200 : 0.5, floor = isSat ? 400 : 0, ceil = isSat ? 1600 : 4;
+  let lo = Math.max(floor, Math.min(...pts) - pad), hi = Math.min(ceil, Math.max(...pts) + pad);
+  if (hi - lo < minSpan) lo = Math.max(floor, hi - minSpan);
+  if (!(hi > lo)) return '';
+  const pct = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+  const edges = [lo, avg + cuts[3], avg + cuts[2], avg + cuts[1], avg + cuts[0], hi].map(v => Math.max(lo, Math.min(hi, v)));
+  const segs = [1, 2, 3, 4, 5].map((b, i) => {
+    const w = pct(edges[i + 1]) - pct(edges[i]);
+    return w > 0 ? '<span class="fit-seg fb' + b + '" style="width:' + w.toFixed(2) + '%"></span>' : '';
+  }).join('');
+  const pa = pct(avg), py = pct(you);
+  const side = p => (p < 10 ? ' l' : p > 90 ? ' r' : '');
+  const hasMid = p25 !== null && p75 !== null;
+  const mid = hasMid ? '<span class="fit-mid" style="left:' + pct(p25).toFixed(2) + '%;width:' + (pct(p75) - pct(p25)).toFixed(2) + '%"></span>' : '';
+  const band = fitBand(isSat ? you - avg : Math.round((you - avg) * 100) / 100, cuts);
+  const label = (isSat ? 'SAT' : 'GPA') + ': you ' + fmt(you) + ', school average about ' + fmt(avg) +
+    (hasMid ? ', middle 50% ' + p25 + ' to ' + p75 : '') + '. ' + FIT_WORDS[band].charAt(0).toUpperCase() + FIT_WORDS[band].slice(1) + '.';
+  const avgOnAxis = pa > 20 && pa < 80;
+  const axis = '<span class="l" style="left:0">' + fmt(lo) + '</span>' +
+    (avgOnAxis ? '<span style="left:' + pa.toFixed(2) + '%">avg ' + fmt(avg) + '</span>' : '') +
+    '<span class="r" style="left:100%">' + fmt(hi) + '</span>';
+  return '<div class="fit-bar" role="img" aria-label="' + h(label) + '">' +
+    '<div class="fit-you-lbl' + side(py) + '" style="left:' + py.toFixed(2) + '%">You ' + fmt(you) + '</div>' +
+    '<div class="fit-name">' + (isSat ? 'SAT' : 'GPA') + (avgOnAxis ? '' : ' &middot; avg ' + fmt(avg)) + '</div>' +
+    '<div style="position:relative"><div class="fit-track">' + segs + '</div>' + mid +
+    '<span class="fit-avg" style="left:' + pa.toFixed(2) + '%"></span>' +
+    '<span class="fit-you" style="left:' + py.toFixed(2) + '%"></span></div>' +
+    '<div class="fit-axis">' + axis + '</div></div>';
+}
+function fitBars(s) {
+  const a = s.admit;
+  if (!a) return '';
+  const g = S.student.gpa, t = S.student.sat;
+  const satShown = t !== null && a.policy !== 'blind' && a.satAvg !== null;
+  const bars = [];
+  if (g !== null && a.gpa !== null) bars.push(fitBar('gpa', g, a.gpa, null, null));
+  if (satShown) bars.push(fitBar('sat', t, a.satAvg, a.sat25, a.sat75));
+  const out = bars.filter(Boolean);
+  if (!out.length) return '';
+  const legend = '<div class="fit-legend">' + [5, 4, 3, 2, 1].map(n => '<span><i class="fb' + n + '"></i>' + n + ' ' + FIT_WORDS[n] + '</span>').join('') +
+    '<span>| average</span>' + (satShown && a.sat25 !== null && a.sat75 !== null ? '<span>&#9645; SAT middle 50%</span>' : '') + '</div>';
+  return '<div class="fit-bars">' + out.join('') + legend + '</div>';
+}
 function scoreOf(s, key) { return key === 'admitFit' ? admitFit(s).score : s.scores[key]; }
 function reasonOf(s, key) { return key === 'admitFit' ? admitFit(s).text : (s.explanations[key] || ''); }
 function hasAcademics() { return S.student.gpa !== null || S.student.sat !== null; }
@@ -1749,7 +1818,8 @@ function schoolRow(s, v, i) {
     const offNote = val === null ? ' <span class="dr-off">(not counted)</span>' : off ? ' <span class="dr-off">(weight 0)</span>' : '';
     return '<div class="dr' + (off ? ' off' : '') + '"><div class="dr-l">' + h(f.label) + offNote + '</div>' +
       '<div class="dr-p"><span class="pips" aria-hidden="true">' + pips + '</span><span class="dr-n">' + (val === null ? '–' : val + '/5') + '</span></div>' +
-      '<div class="dr-e">' + h(reasonOf(s, f.key) || 'No reason was given for this score.') + (extra ? ' <span class="dr-x">' + h(extra) + '</span>' : '') + '</div></div>';
+      '<div class="dr-e">' + h(reasonOf(s, f.key) || 'No reason was given for this score.') + (extra ? ' <span class="dr-x">' + h(extra) + '</span>' : '') +
+      (f.key === 'admitFit' ? fitBars(s) : '') + '</div></div>';
   }).join('');
   return '<div class="school-row' + (isOpen ? ' open' : '') + '">' +
     '<div class="si" onclick="toggleOpen(' + s.id + ')">' +
