@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Bay College Decision Tool (unofficial draft version)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#ffffff; --bg2:#f7f6f3; --bg3:#f0ede8;
+    --t1:#1a1a18; --t2:#55544f; --t3:#65635d;
+    --bd:rgba(0,0,0,0.10); --bd2:rgba(0,0,0,0.22);
+    --ac:#3c3489; --acl:#eeedfe; --ac2:#4338ca;
+    --r:10px; --rs:6px;
+    --sh:0 1px 4px rgba(0,0,0,0.07),0 4px 16px rgba(0,0,0,0.05);
+    --gr-bg:#e8f5e2; --gr-t:#2d6a0f;
+    --rd-bg:#fce8e8; --rd-t:#a32d2d;
+    --am-bg:#faeeda; --am-t:#7a4a08;
+    --inp:#ffffff; --si-bg:#EFF6FF; --si-bd:#BFDBFE;
+    --nar-bg:#F0FDF4; --nar-bd:#86EFAC; --nar-t:#166534; --nar-btn:#DCFCE7;
+    --warn-bg:#FEF9C3; --warn-bd:#EAB308; --warn-t:#713f12;
+    --gold:#f5c842; --gold-bd:#c9a020; --gold-t:#5a3800; --gold-soft:#ffe066; --gold-txt:#7a5200;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1c1b19; --bg2:#252420; --bg3:#2e2c28;
+      --t1:#f0ede8; --t2:#bbb9b3; --t3:#aaa8a2;
+      --bd:rgba(255,255,255,0.10); --bd2:rgba(255,255,255,0.22);
+      --ac:#b4aef0; --acl:#26215c; --ac2:#b4aef0;
+      --sh:0 1px 4px rgba(0,0,0,0.3),0 4px 20px rgba(0,0,0,0.2);
+      --gr-bg:#1a3a0a; --gr-t:#8ecd6a;
+      --rd-bg:#3a0a0a; --rd-t:#f09595;
+      --am-bg:#2a1f00; --am-t:#ef9f27;
+      --inp:#141312; --si-bg:#18233a; --si-bd:#2f4576;
+      --nar-bg:#13261b; --nar-bd:#2f6b45; --nar-t:#9be3b4; --nar-btn:#1c3a28;
+      --warn-bg:#3a3008; --warn-bd:#8a7312; --warn-t:#f5df8a;
+      --gold:#7a5500; --gold-bd:#c9a020; --gold-t:#ffe066; --gold-soft:#4a3200; --gold-txt:#e9b84a;
+    }
+  }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; background:var(--bg3); color:var(--t1); min-height:100vh; padding:2rem 1rem 4rem; line-height:1.5; }
+  button, input, select { font-family:inherit; }
+  :focus-visible { outline:2px solid var(--ac2); outline-offset:2px; }
+  .card { background:var(--bg); border-radius:var(--r); border:0.5px solid var(--bd); box-shadow:var(--sh); }
+  .wrap { max-width:980px; margin:0 auto; }
+  .print-only { display:none; }
+
+  /* header */
+  .pg-hdr { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .pg-brand { display:flex; align-items:center; gap:16px; }
+  .pg-logo { height:52px; width:auto; flex-shrink:0; border-radius:4px; }
+  .pg-title { font-size:22px; font-weight:600; letter-spacing:-0.02em; }
+  .pg-draft { font-size:13px; font-weight:400; color:var(--t3); letter-spacing:0; }
+  .pg-sub { font-size:13px; color:var(--t2); margin-top:3px; }
+  .pg-actions { display:flex; align-items:center; gap:10px; }
+  .tag { font-size:12px; padding:3px 9px; border-radius:20px; background:var(--acl); color:var(--ac); font-weight:500; white-space:nowrap; }
+
+  /* buttons */
+  .btn { font-size:13px; font-weight:500; padding:6px 14px; border-radius:var(--rs); border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t1); cursor:pointer; transition:background .15s; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
+  .btn:hover { background:var(--bg3); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .btn-ac { background:var(--acl); color:var(--ac); border-color:var(--ac); }
+  .btn-ac:hover { opacity:.85; background:var(--acl); }
+  .btn-sm { font-size:12px; padding:4px 10px; }
+  .btn-lg { font-size:15px; padding:10px 22px; font-weight:700; }
+
+  /* student info */
+  .si-card { margin-bottom:1.25rem; background:var(--si-bg); border-color:var(--si-bd); padding:1.75rem 2rem; }
+  .panel-top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .sec-lbl { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--t3); flex-shrink:0; }
+  .sec-note { font-size:12px; color:var(--t3); }
+  .si-panel { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; align-items:end; }
+  .si-field { display:flex; flex-direction:column; gap:5px; }
+  .si-label { font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--t3); }
+  .si-input { font-size:14px; padding:7px 10px; border-radius:var(--rs); border:0.5px solid var(--bd2); background:var(--inp); color:var(--t1); width:100%; }
+  .si-input::placeholder { color:var(--t3); }
+  select.si-input { cursor:pointer; -webkit-appearance:none; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; padding-right:28px; }
+  .si-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end; }
+  .si-msg { font-size:12px; color:var(--t3); margin-top:8px; min-height:1px; }
+  .si-msg.err { color:var(--rd-t); }
+  .banner { display:none; margin-top:1rem; padding:10px 14px; background:var(--warn-bg); border:0.5px solid var(--warn-bd); border-radius:var(--rs); font-size:13px; color:var(--warn-t); align-items:center; gap:10px; flex-wrap:wrap; }
+  .banner.show { display:flex; }
+  .banner .btn { background:var(--warn-t); color:var(--warn-bg); border-color:var(--warn-t); }
+  .banner .btn:hover { background:var(--warn-t); opacity:.85; }
+
+  /* add panel */
+  .add-panel { padding:1rem 1.25rem; margin-bottom:1.25rem; }
+  .add-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .add-inp { flex:1; min-width:180px; max-width:360px; font-size:14px; padding:7px 12px; border-radius:var(--rs); border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t1); }
+  .add-inp::placeholder { color:var(--t3); }
+  .add-hint { font-size:12px; color:var(--t3); margin-top:6px; line-height:1.5; }
+  .add-csv { display:block; margin-top:10px; font-weight:700; color:var(--ac2); }
+  .add-msg { font-size:13px; margin-top:6px; min-height:1px; }
+  .add-msg.err { color:var(--rd-t); }
+  .add-msg.ok { color:var(--gr-t); }
+  .spin { display:inline-block; width:12px; height:12px; border:1.5px solid var(--bd2); border-top-color:var(--ac); border-radius:50%; animation:spin .7s linear infinite; flex-shrink:0; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .up-strip { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:10px; margin-top:10px; border-top:0.5px solid var(--bd); }
+  .drop-zone { border:1.5px dashed var(--bd2); border-radius:var(--rs); padding:6px 12px; font-size:12px; color:var(--t2); background:transparent; cursor:pointer; transition:all .15s; }
+  .drop-zone:hover, .drop-zone.drag-over { border-color:var(--ac); background:var(--acl); color:var(--ac); }
+  .drop-zone:disabled { opacity:.45; cursor:not-allowed; }
+  #file-input { display:none; }
+  .up-st { font-size:12px; padding:2px 8px; border-radius:12px; font-weight:500; }
+  .s-def { background:var(--bg2); color:var(--t3); }
+  .s-ok { background:var(--gr-bg); color:var(--gr-t); }
+  .s-err { background:var(--rd-bg); color:var(--rd-t); }
+  .save-note { font-size:12px; color:var(--t3); margin-left:auto; }
+  .version-note { display:none; margin-top:10px; padding:8px 12px; border-radius:var(--rs); background:var(--rd-bg); color:var(--rd-t); font-size:12px; }
+  .version-note.show { display:block; }
+
+  /* main grid */
+  .main { display:grid; grid-template-columns:272px 1fr; gap:16px; align-items:start; }
+  @media (max-width:700px) { .main { grid-template-columns:1fr; } }
+  .lp { padding:1.25rem; }
+  .rp { padding:1rem 1.25rem; min-width:0; }
+
+  /* presets */
+  .preset-row { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:0.5px solid var(--bd); }
+  .preset-btn { font-size:12px; font-weight:500; padding:4px 10px; border-radius:20px; border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t2); cursor:pointer; transition:all .15s; }
+  .preset-btn:hover { background:var(--bg3); color:var(--t1); }
+  .preset-btn.active { background:var(--acl); color:var(--ac); border-color:var(--ac); }
+
+  /* sliders */
+  .fr { position:relative; display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+  .fn { flex:1; font-size:13px; color:var(--t2); }
+  .fr.off .fn { color:var(--t3); text-decoration:line-through; }
+  .fr input[type=range], .cf-slider { -webkit-appearance:none; appearance:none; width:68px; height:3px; background:var(--bd2); border-radius:2px; cursor:pointer; flex-shrink:0; }
+  .fr input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:var(--ac); cursor:pointer; border:2px solid var(--bg); box-shadow:0 0 0 1px var(--ac); }
+  .fr input[type=range]::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--ac); cursor:pointer; border:2px solid var(--bg); }
+  .fv { font-size:12px; font-weight:600; color:var(--t1); width:12px; text-align:right; flex-shrink:0; }
+
+  /* factor tooltips */
+  .tip-icon { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--bg3); border:0.5px solid var(--bd2); font-size:11px; font-weight:600; color:var(--t2); cursor:pointer; flex-shrink:0; line-height:1; padding:0; }
+  .tip-icon:hover, .fr.tip-open .tip-icon { background:var(--ac); color:var(--bg); border-color:var(--ac); }
+  .tip-bubble { display:none; position:absolute; left:0; top:calc(100% + 6px); z-index:100; width:270px; max-width:calc(100vw - 4rem); background:var(--bg); border:0.5px solid var(--bd2); border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,0.18); padding:10px 12px; font-size:12px; color:var(--t2); line-height:1.5; pointer-events:none; }
+  .fr.tip-open .tip-bubble { display:block; }
+  @media (hover:hover) { .fr:hover .tip-bubble { display:block; } }
+  .tip-ai { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--am-t); margin-bottom:4px; }
+  .tip-how { margin-bottom:6px; }
+  .tip-scale { border-top:0.5px solid var(--bd); padding-top:6px; display:flex; flex-direction:column; gap:2px; }
+  .tip-row { display:flex; gap:6px; }
+  .tip-score { font-weight:700; color:var(--ac); width:10px; flex-shrink:0; }
+  .tip-verify { border-top:0.5px solid var(--bd); margin-top:6px; padding-top:6px; color:var(--t3); font-style:italic; }
+
+  /* custom factors */
+  .cf-divider { margin:1rem 0 .25rem; padding-top:.75rem; border-top:0.5px solid var(--bd); }
+  .cf-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.6rem; }
+  .cf-title { color:var(--gold-txt); }
+  .cf-rows { display:flex; flex-direction:column; gap:6px; }
+  .cf-row { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:5px; }
+  .cf-name-inp { flex:1 1 100%; font-size:12px; padding:4px 7px; border-radius:var(--rs); border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t1); min-width:0; }
+  .cf-name-inp::placeholder { color:var(--t3); }
+  .cf-slider { width:52px; }
+  .cf-slider::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:var(--gold-txt); cursor:pointer; border:2px solid var(--bg); box-shadow:0 0 0 1px var(--gold-txt); }
+  .cf-slider::-moz-range-thumb { width:13px; height:13px; border-radius:50%; background:var(--gold-txt); cursor:pointer; border:2px solid var(--bg); }
+  .cf-val { font-size:12px; font-weight:600; color:var(--gold-txt); width:12px; text-align:right; flex-shrink:0; }
+  .cf-rm { width:20px; height:20px; border-radius:50%; border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t2); font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; }
+  .cf-rm:hover { background:var(--rd-bg); color:var(--rd-t); border-color:var(--rd-t); }
+  .cf-add-btn { font-size:11px; padding:3px 9px; border-radius:20px; border:0.5px dashed var(--bd2); background:transparent; color:var(--t2); cursor:pointer; white-space:nowrap; }
+  .cf-add-btn:hover { border-color:var(--gold-txt); color:var(--gold-txt); background:var(--am-bg); }
+  .cf-empty { font-size:12px; color:var(--t3); font-style:italic; padding:2px 0; }
+
+  /* ranking */
+  .rk-hdr { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:.75rem; }
+  .pw-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:7px 10px; background:var(--am-bg); border-radius:var(--rs); margin-bottom:.75rem; }
+  .pw-lbl { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--am-t); flex-shrink:0; }
+  .pw-item { display:flex; align-items:center; gap:5px; }
+  .pw-name { font-size:12px; color:var(--am-t); white-space:nowrap; }
+  .pw-stepper { display:flex; align-items:center; gap:2px; }
+  .pw-dec, .pw-inc { width:22px; height:22px; border-radius:4px; border:0.5px solid var(--gold-bd); background:transparent; color:var(--am-t); font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; padding:0; }
+  .pw-dec:hover, .pw-inc:hover { background:var(--gold-soft); color:var(--gold-t); }
+  .pw-val { font-size:13px; font-weight:600; color:var(--am-t); width:16px; text-align:center; }
+  .undo-bar { display:none; align-items:center; gap:10px; padding:6px 10px; margin-bottom:.5rem; border-radius:var(--rs); background:var(--bg2); font-size:12px; color:var(--t2); }
+  .undo-bar.show { display:flex; }
+  .school-row { border-radius:var(--rs); margin-bottom:2px; }
+  .school-row:hover .si, .school-row.open .si { background:var(--bg2); }
+  .si { display:flex; align-items:center; gap:10px; padding:7px 8px; border-radius:var(--rs); cursor:pointer; transition:background .12s; }
+  .rnum { font-size:13px; font-weight:600; width:22px; text-align:center; color:var(--t3); flex-shrink:0; }
+  .rnum.top { color:var(--t1); }
+  .dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; box-shadow:0 0 0 1px var(--bd2); }
+  .sinfo { flex:1; min-width:0; display:block; text-align:left; background:none; border:none; color:inherit; cursor:pointer; padding:0; }
+  .sname { font-size:14px; font-weight:500; color:var(--t1); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .caret { font-size:11px; color:var(--t3); transition:transform .15s; }
+  .school-row.open .caret { transform:rotate(90deg); }
+  .badge { font-size:11px; padding:1px 6px; border-radius:10px; background:var(--gr-bg); color:var(--gr-t); font-weight:600; white-space:nowrap; }
+  .snote { display:block; font-size:12px; color:var(--t3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bwrap { width:84px; text-align:right; flex-shrink:0; }
+  .bbg { height:4px; background:var(--bg3); border-radius:2px; margin-bottom:2px; overflow:hidden; }
+  .bfill { height:4px; border-radius:2px; transition:width .35s cubic-bezier(.4,0,.2,1); box-shadow:inset 0 0 0 0.5px var(--bd2); }
+  .bpts { font-size:11px; color:var(--t3); }
+  .bpts strong { font-size:14px; color:var(--t1); }
+  .rm-btn { opacity:0; transition:opacity .15s; flex-shrink:0; width:24px; height:24px; border-radius:50%; border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t2); font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .school-row:hover .rm-btn, .rm-btn:focus-visible { opacity:1; }
+  @media (hover:none) { .rm-btn { opacity:1; } }
+  .rm-btn:hover { background:var(--rd-bg); color:var(--rd-t); border-color:var(--rd-t); }
+  .loading-row { display:flex; align-items:center; gap:8px; padding:8px; border-radius:var(--rs); background:var(--acl); margin-bottom:2px; font-size:13px; color:var(--ac); }
+  .empty { text-align:center; padding:2rem 1rem; color:var(--t3); font-size:13px; line-height:1.7; }
+  .empty strong { color:var(--ac); }
+
+  /* rating strip */
+  .rating-strip { display:flex; flex-direction:column; gap:4px; padding:5px 8px 8px 40px; border-top:0.5px solid var(--bd); }
+  .rs-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .rs-lbl { font-size:12px; color:var(--t2); min-width:150px; flex-shrink:0; }
+  .rs-btns { display:flex; gap:3px; }
+  .rs-btn { width:28px; height:28px; border-radius:5px; border:0.5px solid var(--bd2); background:var(--bg2); color:var(--t2); font-size:12px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; }
+  .rs-btn:hover { background:var(--gold-soft); border-color:var(--gold-bd); color:var(--gold-t); }
+  .rs-btn.active { background:var(--gold); border-color:var(--gold-bd); color:var(--gold-t); }
+  .rs-val { font-size:12px; color:var(--t3); font-style:italic; margin-left:2px; }
+  .rs-val.rated { color:var(--gold-txt); font-style:normal; font-weight:500; }
+  @media (max-width:520px) { .rating-strip { padding-left:8px; } }
+
+  /* detail */
+  .detail-panel { display:none; padding:8px 8px 12px 40px; }
+  .school-row.open .detail-panel { display:block; }
+  .detail-text { font-size:13px; color:var(--t2); margin-bottom:8px; }
+  .dr { display:flex; flex-wrap:wrap; gap:2px 10px; padding:6px 0; border-top:0.5px solid var(--bd); font-size:12px; }
+  .dr.off { opacity:.6; }
+  .dr-l { flex:0 0 150px; font-weight:600; color:var(--t1); }
+  .dr-off { font-weight:400; color:var(--t3); }
+  .dr-p { flex:0 0 78px; display:flex; align-items:center; gap:6px; }
+  .pips { display:inline-flex; gap:2px; }
+  .pip { width:7px; height:7px; border-radius:1px; background:var(--bg3); box-shadow:inset 0 0 0 0.5px var(--bd2); }
+  .dr-n { color:var(--t2); font-weight:600; }
+  .dr-e { flex:1 1 240px; color:var(--t2); }
+  .dr-x { color:var(--am-t); }
+  .detail-foot { font-size:11px; color:var(--t3); font-style:italic; margin-top:6px; }
+  @media (max-width:520px) { .detail-panel { padding-left:8px; } }
+
+  /* narrative */
+  .nar { margin-top:1.5rem; border-color:var(--nar-bd); padding:0; overflow:hidden; }
+  .nar-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--nar-bg); padding:14px 20px; border-bottom:0.5px solid var(--nar-bd); }
+  .nar-title { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--nar-t); margin-bottom:3px; }
+  .nar-sub { font-size:12px; font-weight:600; color:var(--nar-t); font-style:italic; }
+  .nar-btn { font-size:12px; font-weight:700; padding:7px 16px; border-radius:var(--rs); border:0.5px solid var(--nar-bd); color:var(--nar-t); background:var(--nar-btn); cursor:pointer; white-space:nowrap; }
+  .nar-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .nar-body { padding:18px 20px; background:var(--bg); }
+  .nar-hint { font-size:13px; color:var(--t2); line-height:1.7; padding:14px 16px; background:var(--bg2); border-radius:8px; border:0.5px dashed var(--bd2); text-align:center; }
+  .nar-hint strong { color:var(--nar-t); }
+  .nar-loading { display:none; padding:20px; text-align:center; color:var(--t2); font-size:13px; }
+  .nar-stale { display:none; margin-bottom:12px; padding:8px 12px; border-radius:var(--rs); background:var(--warn-bg); border:0.5px solid var(--warn-bd); color:var(--warn-t); font-size:13px; }
+  .nar-out { display:none; font-size:14px; color:var(--t1); line-height:1.8; }
+  .nar-out p { margin:0 0 1em 0; }
+  .nar-out.is-stale { opacity:.6; }
+  .nar-err { display:none; font-size:13px; color:var(--rd-t); margin-top:8px; }
+  .nar-foot { display:none; margin-top:6px; padding-top:10px; border-top:0.5px solid var(--bd); font-size:11px; color:var(--t3); font-style:italic; }
+
+  .footer { margin:1.5rem auto 0; font-size:12px; color:var(--t3); text-align:center; }
+  .footer-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+  .pdf-opt { display:inline-flex; align-items:center; gap:6px; margin-top:.75rem; font-size:12px; color:var(--t2); cursor:pointer; }
+
+  /* guided tour */
+  .tour-overlay { position:fixed; inset:0; z-index:1000; pointer-events:none; display:none; }
+  .tour-overlay.active { pointer-events:all; display:block; }
+  .tour-backdrop { position:fixed; inset:0; z-index:1001; }
+  .tour-spotlight { position:fixed; z-index:1002; border-radius:10px; box-shadow:0 0 0 9999px rgba(0,0,0,0.55),0 0 0 3px var(--ac),0 0 24px rgba(99,102,241,0.5); transition:all .3s cubic-bezier(.4,0,.2,1); pointer-events:none; }
+  .tour-card { position:fixed; z-index:1003; background:var(--bg); border:0.5px solid var(--bd2); border-radius:12px; box-shadow:0 12px 48px rgba(0,0,0,0.28); width:320px; max-width:calc(100vw - 32px); padding:20px; transition:left .3s, top .3s; }
+  .tour-top { display:flex; align-items:flex-start; margin-bottom:4px; }
+  .tour-step-badge { font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--ac); margin-bottom:8px; }
+  .tour-dots { display:flex; gap:4px; margin-left:auto; padding-top:4px; }
+  .tour-dot { width:6px; height:6px; border-radius:50%; background:var(--bd2); }
+  .tour-dot.active { background:var(--ac); }
+  .tour-icon { font-size:22px; margin-bottom:6px; }
+  .tour-title { font-size:15px; font-weight:600; color:var(--t1); margin-bottom:6px; line-height:1.3; }
+  .tour-body { font-size:13px; color:var(--t2); line-height:1.6; margin-bottom:16px; }
+  .tour-footer { display:flex; align-items:center; gap:8px; }
+  .tour-btn { padding:7px 16px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; border:none; }
+  .tour-btn-skip { background:none; color:var(--t3); padding:7px 8px; margin-right:auto; }
+  .tour-btn-back { background:var(--bg2); color:var(--t2); border:0.5px solid var(--bd2); }
+  .tour-btn-next { background:var(--ac); color:var(--bg); }
+  .tour-trigger { display:flex; align-items:center; gap:5px; font-size:12px; font-weight:500; color:var(--ac); cursor:pointer; background:none; border:0.5px solid var(--ac); border-radius:20px; padding:4px 11px; white-space:nowrap; }
+  .tour-trigger:hover { background:var(--ac); color:var(--bg); }
+
+  /* print / save as PDF */
+  @media print {
+    * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    @page { size:letter; margin:0.5in; }
+    body { background:#fff !important; padding:0; font-size:11px; }
+    .wrap { max-width:100% !important; }
+    .tour-overlay, .pg-actions .tour-trigger, .add-panel, .si-panel, .banner, .preset-row, .lp-presets,
+    .tip-icon, .tip-bubble, input[type="range"], .cf-add-btn, .cf-rm, .cf-empty, .pw-dec, .pw-inc,
+    .rm-btn, .undo-bar, .loading-row, .rk-hint, .caret, .footer, .nar-btn, .nar-hint, .nar-loading, .nar-err { display:none !important; }
+    .print-only { display:block !important; }
+    .cf-divider.no-cf, .nar.nar-empty { display:none !important; }
+    .card { box-shadow:none !important; border:0.5px solid #bbb !important; }
+    .pg-hdr { margin-bottom:.6rem; border-bottom:2px solid #3c3489; padding-bottom:.6rem; }
+    .pg-title { font-size:18px; }
+    .si-card { padding:.6rem 1rem; margin-bottom:.6rem; }
+    .si-card .panel-top { display:none; }
+    #print-student { font-size:13px; font-weight:600; color:#1a1a18; }
+    .main { display:block; }
+    .lp { padding:.6rem 1rem; margin-bottom:.6rem; }
+    #sliders { display:grid; grid-template-columns:repeat(3,1fr); gap:0 18px; }
+    .fr { margin:0; padding:2px 0; border-bottom:0.5px solid #e5e5e5; }
+    .fn { font-size:11px; }
+    .fv { font-weight:700; color:#3c3489; }
+    .fr.off { opacity:.45; }
+    .cf-divider { margin:.4rem 0 0; padding-top:.4rem; }
+    .cf-name-inp { border:none; background:none; padding:0; font-size:11px; }
+    .rp { padding:.6rem 1rem; }
+    .school-row { break-inside:avoid; border-bottom:0.5px solid #ddd; padding-bottom:4px; margin-bottom:4px; }
+    .si { padding:4px 0; }
+    .rating-strip { padding:3px 0 3px 32px; border-top:none; }
+    .rs-btn { width:18px; height:18px; font-size:10px; }
+    .detail-panel { display:none !important; padding:2px 0 4px 32px; }
+    body.print-reasons .detail-panel { display:block !important; }
+    .dr { padding:3px 0; font-size:10.5px; }
+    .detail-text { font-size:11px; margin-bottom:4px; }
+    .detail-foot { display:none; }
+    .nar { margin-top:.6rem; break-inside:avoid; }
+    .nar-head { padding:8px 14px; }
+    .nar-body { padding:10px 14px; }
+    .nar-out { font-size:12px; line-height:1.6; }
+    .nar-out.is-stale { opacity:1; }
+    .pg-sub { display:none; }
+    .print-line { font-size:10.5px; color:#444; margin-top:2px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Guided tour -->
+<div class="tour-overlay" id="tour-overlay" role="dialog" aria-modal="true" aria-label="How the tool works">
+  <div class="tour-backdrop" onclick="tourEnd()"></div>
+  <div class="tour-spotlight" id="tour-spotlight"></div>
+  <div class="tour-card" id="tour-card">
+    <div class="tour-top">
+      <div class="tour-step-badge" id="tour-badge"></div>
+      <div class="tour-dots" id="tour-dots"></div>
+    </div>
+    <div class="tour-icon" id="tour-icon" aria-hidden="true"></div>
+    <div class="tour-title" id="tour-title"></div>
+    <div class="tour-body" id="tour-body"></div>
+    <div class="tour-footer">
+      <button type="button" class="tour-btn tour-btn-skip" onclick="tourEnd()">Skip tour</button>
+      <button type="button" class="tour-btn tour-btn-back" id="tour-back" onclick="tourBack()">Back</button>
+      <button type="button" class="tour-btn tour-btn-next" id="tour-next" onclick="tourNext()">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="pg-hdr">
+    <div class="pg-brand">
+      <img class="pg-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADCAcgDASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAYHBQgJBAMCAf/EAF0QAAEDAwEDBwQKDgUICAcAAAEAAgMEBQYRBxIhCBMxQVFhgRQVInEWFzJCVVaRk9HSGCM4UlRicoKSlaGlsdMzc7K0wQkkN3WUorPwNENTV2N0pOEmNmV2g8Lj/8QAHAEBAAEFAQEAAAAAAAAAAAAAAAUBAgMEBgcI/8QAOxEAAQMCAwMJBgYCAgMAAAAAAQACAwQRBRIhMUFRBhNhcYGRocHRFBUyseHwBxYiM0JSU5Jy8SRigv/aAAwDAQACEQMRAD8A3LRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERFDMrzqkt5dS2sMq6kcHP1+1sP/wCx9XyrRxDEqbD4udqHWHieob1s0tJNVPyRNufvapfUTw00LpqiVkUbfdOe4ADxKit2z+yUhcym52teP+zG6z9I/wCAKrK7Xa43Wfna+qkmPUCdGt9Q6AvEvN8R5fVEhLaNgaOJ1PdsHiuupOS8TReodc8BoPX5Kb1m0i5v18loaWEfjkvP+Cx0udZK86trY4+5sDP8QVGUXLzco8VmN3Tu7Db5WU1HhNFGLCIdov8ANSSLOclaQXVzJB2OgZ/gAsxbtpFYxwbcKCGVvW6ElrvkOoP7FA0VYOUmKQOu2dx6zm+d1SXCKKUWMY7NPkrus2TWy7wk0EhfOBqad5DJPDXgfl0717KG60VZO+mjm3KmP3cEgLJG/mnpHeNQqGie+KRskb3Me06tc06EHtBUxtd2pskjjtl7l5i4M/6FcW+i5ruoOI/5Pr4r0Tk5y0grJBT14yOOxw2X6Ru++pcdjfJ6opmGei/UBtadvYfvzVrIq7tGX3CxXN1lylrn7h0bUganTqJ++b39PrVgwyxzwsmhkbJG8BzXNOoI7QV6DUUz4CM2w7DuK5KixCGsByaEbQdo61+0RFrreRERERFhszoL7cseqKPG782w3N5YYq51I2pEYDgXDm3cDqAR3a6qjHO21DbI3Z17bkG86yedfLfY5Taac7zfN7n7ddfBZooecBOYC3X6LG+TKdi2MRUztjvmd7Othza92VsuWQx18Mb7kLdFEHsfL7nmtHMGjSBr3aq5la6MtaHX0N/BXNfc2RFTOzXOMnvGwnLcnuNxE12tz7mKWcQRt3BCwmP0Q0NOhHWDr16rFbOrbtszDB7Rk7dsUFGLlTNnEBxqmfzevVvcNfXoFl9mIvmcBY23+ix88DawJur7Ree2xVMNupoa2qFXVRwsbNOIwznXgAOfujg3U6nQdGq9C1lmRERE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r1Obx4OOlkYdti2bZTbo6y35ZbKdzmgvp62dtPNGesFryOjtGo7CVPSAQQQCD0hV3kexHZTkFa6sueF0BnedXOpnyU28e0iJzQT3rIJY5GgSg3G8eatyPaSWb1itpO3zA8UonxWy5wZJepPQpbfbZBMXvPABz26taNdO/sBXk5NeCX6yx3nOs2GmVZPKJp4iNDTRaktjI6ideI6g1o6QVM8L2X7P8OqBU45itvoqkDRtQWmWZvqkeXOHgVMVR8rGsLIht2k7UaxxdmfuUI234HBtH2dV+NPkZDVOInopnjURTs9yT3HUtPXo4qudku2+ktUUeCbWC/G8ntbRTuqKwaQVbW8Gv5zoBIHEn0XdIPHQX6sDmGG4tl9K2myaw0F0Y0aMM8QL2fkv903wIVI5W5ObkFx4hVew5szTqvBdNpmzy2UJrazNbAyADUFlfG9zvyWtJLj3AFUfd7hX8pHOrbbLRRVVLs3slWKitrZ2FnnCVvvGjvBLQOkBxceOjVZ1Byftj1FViqhwmlfIDqBNUzzM/Qe8tPyKyLfR0lvo4qKgpYaSmhbuxwwxhjGDsDRwAV7ZYotY7k8TuVpY9+j9nQvsAGgAAADgAFrjgmSY/jnKm2nzZBe7dao5o6ZsT6ypZCHkMYSAXEalbHqEZDsl2cZBeam83rEqCtuFS4Omnk3t55AABOh7AFZBIxmYP2EW06wrpGudYt3L0e2js2+PuM/rOH6ylNHU09ZSQ1lJPHPTzxtkiljcHNexw1DgRwIIIOqr/wBozZJ8RrX/AL/1lPrdR0tut9Nb6KFsFLTRNhhjb0MY0ANaO4AAKyTmv4X7Vc3P/Ky9CIixK9ERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERf/2Q==" alt="The Bay School">
+      <div>
+        <div class="pg-title">Bay College Decision Tool <span class="pg-draft">(unofficial draft version)</span></div>
+        <div class="pg-sub">Add schools using the lookup below, then adjust the factor weights to rank them in real time.</div>
+        <div class="print-only print-line">Generated <span id="print-date"></span> &middot; Scores are AI estimates for comparison only. Verify with each school.</div>
+      </div>
+    </div>
+    <div class="pg-actions">
+      <button type="button" class="tour-trigger" onclick="tourStart()">&#9654; How it works</button>
+      <span class="tag" id="pg-tag"></span>
+    </div>
+  </div>
+
+  <!-- Student info -->
+  <div class="card si-card" id="tour-student">
+    <div class="panel-top" style="margin-bottom:.9rem">
+      <span class="sec-lbl">Student info</span>
+      <span class="sec-note">Optional. Helps personalize your comparison.</span>
+    </div>
+    <div class="si-panel">
+      <div class="si-field">
+        <label class="si-label" for="si-name">Student name</label>
+        <input class="si-input" type="text" id="si-name" placeholder="e.g. Katie" maxlength="60" autocomplete="off" oninput="onStudentName()">
+      </div>
+      <div class="si-field" id="tour-major">
+        <label class="si-label" for="si-major">Academic focus</label>
+        <select class="si-input" id="si-major" onchange="onMajorChange()"></select>
+      </div>
+      <div class="si-field">
+        <label class="si-label" for="si-year">Graduation year</label>
+        <select class="si-input" id="si-year" onchange="onYearChange()"></select>
+      </div>
+      <div class="si-pair" id="tour-scores">
+        <div class="si-field">
+          <label class="si-label" for="si-gpa">GPA (unweighted)</label>
+          <input class="si-input" type="text" inputmode="decimal" id="si-gpa" placeholder="e.g. 3.75" maxlength="4" autocomplete="off" oninput="onAcademics(false)" onchange="onAcademics(true)">
+        </div>
+        <div class="si-field">
+          <label class="si-label" for="si-sat">SAT total</label>
+          <input class="si-input" type="text" inputmode="numeric" id="si-sat" placeholder="e.g. 1420" maxlength="4" autocomplete="off" oninput="onAcademics(false)" onchange="onAcademics(true)">
+        </div>
+      </div>
+    </div>
+    <div class="si-msg" id="si-msg" role="status" aria-live="polite"></div>
+    <div class="print-only" id="print-student"></div>
+    <div class="banner" id="major-banner" role="status">
+      <span id="major-banner-text"></span>
+      <button type="button" class="btn btn-sm" id="major-banner-btn" onclick="rescoreFocus()">Update Academic focus scores</button>
+    </div>
+    <div class="banner" id="admit-banner" role="status">
+      <span id="admit-banner-text"></span>
+      <button type="button" class="btn btn-sm" id="admit-banner-btn" onclick="lookupAdmit()">Look up admission averages</button>
+    </div>
+  </div>
+
+  <!-- Add a school -->
+  <div class="card add-panel" id="tour-addschool">
+    <div class="panel-top">
+      <span class="sec-lbl">Add a school</span>
+      <span class="sec-note">Claude estimates the scores and writes a reason for each</span>
+    </div>
+    <div class="add-row">
+      <input class="add-inp" id="add-inp" type="text" placeholder="e.g. Vanderbilt University" maxlength="120" autocomplete="off" aria-label="College name"
+        onkeydown="if(event.key==='Enter')addSchool()" oninput="setAddMsg('')">
+      <button type="button" class="btn btn-ac" id="add-btn" onclick="addSchool()">Look up school</button>
+    </div>
+    <div class="add-msg" id="add-msg" role="status" aria-live="polite"></div>
+    <div class="add-hint">
+      <span id="add-hint-text"></span>
+      <span class="add-csv">You can also upload a CSV with just a column of school names. Claude will look them all up automatically.</span>
+    </div>
+    <div class="up-strip" id="tour-upload">
+      <span class="up-st s-def" id="up-status" role="status" aria-live="polite">No file loaded</span>
+      <button type="button" class="drop-zone" id="drop-zone"
+        onclick="document.getElementById('file-input').click()"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="handleDrop(event)">Upload CSV</button>
+      <input type="file" id="file-input" accept=".csv,text/csv" onchange="handleFile(this.files[0])">
+      <button type="button" class="btn btn-sm" id="reset-btn" onclick="startOver()">Start over</button>
+      <span class="save-note" id="save-note"></span>
+    </div>
+    <div class="version-note" id="version-note" role="alert">This page and the scoring service are different versions. Upload index.html and claude-proxy.js from the same build.</div>
+  </div>
+
+  <!-- Main tool -->
+  <div class="main">
+    <div class="card lp" id="tour-weights">
+      <div class="sec-lbl lp-presets" style="margin-bottom:.75rem">Presets</div>
+      <div class="preset-row" id="presets"></div>
+      <div class="sec-lbl" style="margin-bottom:.75rem">Factor weights &nbsp;(0 = ignore &middot; 5 = critical)</div>
+      <div id="sliders"></div>
+      <div class="cf-divider" id="tour-custom">
+        <div class="cf-header">
+          <span class="sec-lbl cf-title">Custom factors</span>
+          <button type="button" class="cf-add-btn" id="cf-add-btn" onclick="addCustomFactor()">+ Add factor</button>
+        </div>
+        <div class="cf-rows" id="cf-rows"></div>
+        <div class="cf-empty" id="cf-empty">Up to 3 custom factors, applied to all schools</div>
+      </div>
+    </div>
+    <div class="card rp" id="tour-ranking">
+      <div class="rk-hdr">
+        <div class="sec-lbl">Ranking</div>
+        <div class="sec-note rk-hint">Click a school to see why &middot; &times; removes it</div>
+      </div>
+      <div class="pw-bar" id="pw-bar"></div>
+      <div class="undo-bar" id="undo-bar" role="status">
+        <span id="undo-text"></span>
+        <button type="button" class="btn btn-sm" onclick="undoRemove()">Undo</button>
+      </div>
+      <div id="ranking"></div>
+    </div>
+  </div>
+
+  <!-- AI narrative -->
+  <div class="card nar" id="narrative-section">
+    <div class="nar-head">
+      <div>
+        <div class="nar-title">AI Narrative</div>
+        <div class="nar-sub">Discuss actual results with Bay College Counseling</div>
+      </div>
+      <button type="button" class="nar-btn" id="narrative-btn" onclick="generateNarrative()">&#10022; Generate summary</button>
+    </div>
+    <div class="nar-body">
+      <div class="nar-hint" id="narrative-hint">
+        Add schools, adjust your factor weights, personal ratings, and custom factors, then click <strong>&#10022; Generate summary</strong> for a short AI narrative of your results.
+      </div>
+      <div class="nar-loading" id="narrative-loading"><span class="spin"></span>&nbsp; Writing narrative&hellip;</div>
+      <div class="nar-stale" id="narrative-stale" role="status">This summary was written before your latest changes. Click <strong>Refresh summary</strong> to update it.</div>
+      <div class="nar-out" id="narrative-output"></div>
+      <div class="nar-err" id="narrative-error" role="alert"></div>
+      <div class="nar-foot" id="narrative-foot">AI-generated summary based on estimated scores. Verify the details and discuss with your Bay College counselor before making decisions.</div>
+    </div>
+  </div>
+
+  <div class="footer" id="footer">
+    Scores are AI estimates from Claude&rsquo;s general knowledge of each school, not a live data lookup. Use them to compare, and verify anything important with the school.
+    <div class="footer-btns">
+      <button type="button" class="btn btn-ac btn-lg" id="tour-download" onclick="downloadCSV()">&#11015; Download results as CSV</button>
+      <button type="button" class="btn btn-lg" onclick="savePDF()">&#128424; Save as PDF</button>
+    </div>
+    <label class="pdf-opt"><input type="checkbox" id="print-reasons" onchange="setPrintDate()"> Include the reason for every score in the PDF (makes it longer)</label>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+/* ═════════ Settings ═════════
+   BUILD and RUBRIC must match netlify/functions/claude-proxy.js. Upload both files together. */
+const BUILD = '2026-12-19.2';
+/* RUBRIC-START */
+const RUBRIC = [
+  {
+    "key": "cost",
+    "label": "Affordable cost",
+    "considers": "Published yearly cost of attendance (tuition, fees, room and board) for a California resident, before need-based aid. In-state rates apply at California public universities and out-of-state rates at public universities elsewhere. Merit aid counts only where the school awards it widely.",
+    "verify": "each school's Net Price Calculator",
+    "scale": [
+      [
+        "5",
+        "Under $30K a year"
+      ],
+      [
+        "4",
+        "$30K to $45K a year"
+      ],
+      [
+        "3",
+        "$45K to $65K a year"
+      ],
+      [
+        "2",
+        "$65K to $80K a year"
+      ],
+      [
+        "1",
+        "Over $80K a year"
+      ]
+    ]
+  },
+  {
+    "key": "academics",
+    "label": "Academic strength",
+    "considers": "Overall academic reputation: national ranking tier, research activity and the rigor of the undergraduate program. Liberal arts colleges are judged on teaching quality and outcomes, not research volume.",
+    "verify": "current published rankings and the school's own outcomes data",
+    "scale": [
+      [
+        "5",
+        "Top 25 national university or top 10 liberal arts college"
+      ],
+      [
+        "4",
+        "Top 50 national university or top 25 liberal arts college"
+      ],
+      [
+        "3",
+        "Top 100, or a strong regional reputation"
+      ],
+      [
+        "2",
+        "Outside the top 100, mainly regional"
+      ],
+      [
+        "1",
+        "Limited national profile"
+      ]
+    ]
+  },
+  {
+    "key": "admitFit",
+    "label": "Admission fit",
+    "local": true,
+    "considers": "How the GPA and SAT entered in Student Info compare with the school's average for its first-year students. Each score you enter is placed on the scale below, and the two are averaged (halves round up). SAT is left out at test-blind schools. This factor does not count until you enter a GPA or an SAT score. The school averages are AI estimates, and at test-optional schools the SAT average covers only students who sent scores.",
+    "verify": "the school's Common Data Set, section C (C9 for SAT, C12 for GPA)",
+    "bands": { "sat": [60, 0, -60, -150], "gpa": [0.15, 0, -0.15, -0.35] },
+    "scale": [
+      [
+        "5",
+        "Well above the school's average: SAT 60+ points or GPA 0.15+ higher"
+      ],
+      [
+        "4",
+        "At the average, or above it by less than that"
+      ],
+      [
+        "3",
+        "Slightly below: SAT up to 60 points or GPA up to 0.15 lower"
+      ],
+      [
+        "2",
+        "Below: SAT 60 to 150 points or GPA 0.15 to 0.35 lower"
+      ],
+      [
+        "1",
+        "Well below: SAT more than 150 points or GPA more than 0.35 lower"
+      ]
+    ]
+  },
+  {
+    "key": "academicFocus",
+    "label": "Academic focus match",
+    "considers": "How strong the school is for the major chosen in Student Info: program reputation, faculty depth, undergraduate research, internships and graduate outcomes in that field. Scores 1 if the major or a close equivalent is not offered, and a neutral 3 if no major is chosen.",
+    "verify": "the department's own page and course catalog",
+    "scale": [
+      [
+        "5",
+        "Nationally recognized program in this field"
+      ],
+      [
+        "4",
+        "Well regarded, with strong faculty and outcomes"
+      ],
+      [
+        "3",
+        "Solid program, not distinctive"
+      ],
+      [
+        "2",
+        "Limited offerings or faculty depth"
+      ],
+      [
+        "1",
+        "Weak, or the major is not offered"
+      ]
+    ]
+  },
+  {
+    "key": "learningServices",
+    "label": "Learning services",
+    "considers": "Depth and quality of support for students with learning differences: dedicated staff, range of accommodations, proactive coaching or tutoring, and what students say about it.",
+    "verify": "the school's disability or learning services office",
+    "scale": [
+      [
+        "5",
+        "Nationally recognized program with dedicated specialists"
+      ],
+      [
+        "4",
+        "Well-resourced center with broad accommodations"
+      ],
+      [
+        "3",
+        "Standard disability services office"
+      ],
+      [
+        "2",
+        "Basic services, limited staff"
+      ],
+      [
+        "1",
+        "Minimal support"
+      ]
+    ]
+  },
+  {
+    "key": "classes",
+    "label": "Small classes",
+    "considers": "Student-to-faculty ratio and the share of classes with fewer than 20 students.",
+    "verify": "the school's Common Data Set, section I",
+    "scale": [
+      [
+        "5",
+        "8:1 or lower, most classes under 20 students"
+      ],
+      [
+        "4",
+        "9:1 to 12:1"
+      ],
+      [
+        "3",
+        "13:1 to 16:1"
+      ],
+      [
+        "2",
+        "17:1 to 20:1"
+      ],
+      [
+        "1",
+        "Above 20:1, lecture-heavy"
+      ]
+    ]
+  },
+  {
+    "key": "gradRate",
+    "label": "4-yr grad rate",
+    "considers": "Share of first-time, full-time students who graduate within four years (not six).",
+    "verify": "the school's Common Data Set, section B, or NCES College Navigator",
+    "scale": [
+      [
+        "5",
+        "85% or higher"
+      ],
+      [
+        "4",
+        "75% to 84%"
+      ],
+      [
+        "3",
+        "65% to 74%"
+      ],
+      [
+        "2",
+        "50% to 64%"
+      ],
+      [
+        "1",
+        "Below 50%"
+      ]
+    ]
+  },
+  {
+    "key": "safety",
+    "label": "Campus safety",
+    "considers": "Reported campus crime relative to enrollment, and the safety of the surrounding area.",
+    "verify": "the school's Annual Security Report (Clery Act)",
+    "scale": [
+      [
+        "5",
+        "Very low crime, safe surroundings"
+      ],
+      [
+        "4",
+        "Below-average crime"
+      ],
+      [
+        "3",
+        "Typical for a college campus"
+      ],
+      [
+        "2",
+        "Above-average crime or a higher-risk area"
+      ],
+      [
+        "1",
+        "Significant safety concerns"
+      ]
+    ]
+  },
+  {
+    "key": "housing",
+    "label": "Housing & food",
+    "considers": "Quality of residence halls and campus dining, as reported in student surveys and reviews.",
+    "verify": "a campus visit and current student reviews",
+    "scale": [
+      [
+        "5",
+        "Among the best nationally"
+      ],
+      [
+        "4",
+        "Above average"
+      ],
+      [
+        "3",
+        "Average"
+      ],
+      [
+        "2",
+        "Below average, with common complaints"
+      ],
+      [
+        "1",
+        "A frequently cited weakness"
+      ]
+    ]
+  },
+  {
+    "key": "diversity",
+    "label": "Diverse campus",
+    "considers": "Racial, ethnic and international mix of the undergraduate student body.",
+    "verify": "enrollment data on College Scorecard or NCES College Navigator",
+    "scale": [
+      [
+        "5",
+        "Very diverse, no single group above about 45%"
+      ],
+      [
+        "4",
+        "Above-average diversity"
+      ],
+      [
+        "3",
+        "Moderate diversity"
+      ],
+      [
+        "2",
+        "Below average, one group predominates"
+      ],
+      [
+        "1",
+        "Low diversity"
+      ]
+    ]
+  },
+  {
+    "key": "spirit",
+    "label": "School spirit",
+    "considers": "Athletics culture, traditions, campus events and how engaged students are socially.",
+    "verify": "a campus visit and conversations with current students",
+    "scale": [
+      [
+        "5",
+        "Big-time athletics, strong traditions, very high engagement"
+      ],
+      [
+        "4",
+        "Active campus life"
+      ],
+      [
+        "3",
+        "Moderate social scene"
+      ],
+      [
+        "2",
+        "Quieter campus"
+      ],
+      [
+        "1",
+        "Low engagement, commuter feel"
+      ]
+    ]
+  },
+  {
+    "key": "weather",
+    "label": "Good weather",
+    "considers": "Climate where the campus is: winter cold, sunshine and snow.",
+    "verify": "NOAA climate normals for the city",
+    "scale": [
+      [
+        "5",
+        "Warm and sunny most of the year"
+      ],
+      [
+        "4",
+        "Mild, with little harsh winter"
+      ],
+      [
+        "3",
+        "Four seasons, manageable winters"
+      ],
+      [
+        "2",
+        "Cold, snowy or grey winters"
+      ],
+      [
+        "1",
+        "Long, harsh winters"
+      ]
+    ]
+  },
+  {
+    "key": "proximity",
+    "label": "Close to home",
+    "considers": "Approximate straight-line distance from San Francisco, California.",
+    "verify": "a map, and flight options for the trip home",
+    "scale": [
+      [
+        "5",
+        "Under 500 miles"
+      ],
+      [
+        "4",
+        "500 to 1,500 miles"
+      ],
+      [
+        "3",
+        "1,500 to 2,000 miles"
+      ],
+      [
+        "2",
+        "2,000 to 2,800 miles"
+      ],
+      [
+        "1",
+        "Over 2,800 miles"
+      ]
+    ]
+  }
+];
+/* RUBRIC-END */
+
+const FACTORS = RUBRIC;
+const KEYS = FACTORS.map(f => f.key);
+// Claude scores these. "local" factors (Admission fit) are worked out on this page.
+const AI_KEYS = FACTORS.filter(f => !f.local).map(f => f.key);
+const ADMIT = FACTORS.find(f => f.key === 'admitFit');
+const FIT_WORDS = ['', 'well below average', 'below average', 'slightly below average', 'at or above average', 'well above average'];
+const PERSONAL = [
+  { key: 'growth',  label: 'Will push me to grow',   icon: '🎓' },
+  { key: 'comfort', label: 'Feels most comfortable', icon: '💙' },
+];
+const RATING_LABELS = ['', 'Strongly no', 'Probably not', 'Maybe', 'Probably yes', 'Strongly yes'];
+const PRESETS = [
+  { label: 'Balanced',   w: { cost:4, academics:4, admitFit:3, academicFocus:4, learningServices:3, classes:3, gradRate:3, safety:3, housing:3, diversity:3, spirit:3, weather:2, proximity:2 } },
+  { label: 'Value',      w: { cost:5, academics:3, admitFit:3, academicFocus:3, learningServices:2, classes:3, gradRate:4, safety:2, housing:2, diversity:2, spirit:2, weather:1, proximity:1 } },
+  { label: 'Academic',   w: { cost:2, academics:5, admitFit:4, academicFocus:5, learningServices:3, classes:5, gradRate:5, safety:3, housing:2, diversity:3, spirit:1, weather:1, proximity:1 } },
+  { label: 'Social',     w: { cost:2, academics:3, admitFit:2, academicFocus:2, learningServices:2, classes:2, gradRate:2, safety:4, housing:5, diversity:4, spirit:5, weather:4, proximity:3 } },
+  { label: 'Close home', w: { cost:3, academics:4, admitFit:3, academicFocus:3, learningServices:2, classes:3, gradRate:3, safety:3, housing:3, diversity:4, spirit:3, weather:4, proximity:5 } },
+];
+const MAJORS = [
+  ['Arts & Humanities', ['Art & Art History', 'Communications & Media Studies', 'English & Literature', 'Film & Cinema Studies', 'History', 'Linguistics', 'Music', 'Philosophy', 'Theater & Performing Arts']],
+  ['Business & Economics', ['Accounting', 'Business Administration', 'Economics', 'Entrepreneurship', 'Finance', 'Hospitality & Tourism Management', 'International Business', 'Marketing', 'Supply Chain & Operations']],
+  ['Education', ['Early Childhood Education', 'Elementary Education', 'Secondary Education', 'Special Education']],
+  ['Engineering & Technology', ['Aerospace Engineering', 'Biomedical Engineering', 'Chemical Engineering', 'Civil Engineering', 'Computer Engineering', 'Computer Science', 'Data Science', 'Electrical Engineering', 'Environmental Engineering', 'Industrial Engineering', 'Information Technology', 'Mechanical Engineering']],
+  ['Health & Medicine', ['Athletic Training & Kinesiology', 'Dental Hygiene', 'Exercise Science', 'Health Administration', 'Nursing', 'Nutrition & Dietetics', 'Pharmacy', 'Pre-Dentistry', 'Pre-Medicine', 'Pre-Veterinary', 'Public Health']],
+  ['Law, Politics & Social Science', ['Criminal Justice', 'International Relations', 'Political Science', 'Pre-Law', 'Psychology', 'Public Policy', 'Social Work', 'Sociology & Anthropology']],
+  ['Natural Sciences', ['Biochemistry', 'Biology', 'Chemistry', 'Environmental Science', 'Geology & Earth Science', 'Marine Biology', 'Mathematics', 'Neuroscience', 'Physics', 'Statistics']],
+  ['Social Sciences & Interdisciplinary', ['Cognitive Science', 'Gender & Sexuality Studies', 'Global Studies', 'Human Development', 'Journalism', 'Religious Studies', 'Urban Studies & Planning']],
+  ['Undecided / Other', ['Undecided / Undeclared', 'Other / Not listed']],
+];
+const MAJOR_SET = new Set(MAJORS.flatMap(g => g[1]));
+const NEUTRAL = 3;
+const CF_MAX = 3;
+const MAX_SCHOOLS = 60;
+const MAX_BATCH = 40;
+const DEFAULT_COLOR = '#3c3489';
+const STORE_KEY = 'bayCollegeTool.v2';
+const NO_MAJOR_NOTE = 'No major selected, so this is a neutral score.';
+const FATAL_CODES = ['model', 'config', 'billing', 'version', 'forbidden'];
+
+/* ═════════ State ═════════ */
+function freshState() {
+  return {
+    schools: [],                              // {id,name,short,color,badge,note,detail,scores,explanations,focusMajor,aliases,admit}
+    weights: { ...PRESETS[0].w },
+    personalWeights: { growth: 4, comfort: 4 },
+    ratings: {},                              // schoolId -> {growth:1-5, comfort:1-5}
+    customFactors: [],                        // {id,label,weight}
+    customScores: {},                         // schoolId -> {customFactorId:1-5}
+    student: { name: '', major: '', year: '', gpa: null, sat: null },   // gpa/sat stay in this browser
+    activePreset: 0,
+    narrative: null,                          // {paragraphs:[...], sig, at}
+    nextSchoolId: 1,
+    nextCfId: 1,
+  };
+}
+let S = freshState();
+let openId = null;
+let busy = false;
+let loadingText = '';
+let narrLoading = false;
+let narrError = '';
+let lastRemoved = null;
+let undoTimer = null;
+let resetArmed = false;
+let resetTimer = null;
+let storageOK = true;
+let versionMismatch = false;
+let bannerNote = '';
+let admitNote = '';
+
+/* ═════════ Helpers ═════════ */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function h(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function str(v, max) {
+  return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+}
+function clampInt(v, lo, hi) {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
+}
+function safeColor(c) { return /^#[0-9a-fA-F]{6}$/.test(String(c || '').trim()) ? String(c).trim() : DEFAULT_COLOR; }
+function norm(s) {
+  return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ').replace(/\bthe\b/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function hash(text) {
+  let x = 5381;
+  for (let i = 0; i < text.length; i++) x = ((x << 5) + x + text.charCodeAt(i)) >>> 0;
+  return x.toString(36) + '-' + text.length.toString(36);
+}
+function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+// Turns anything (API reply, saved data, imported row) into a safe school record, or null.
+function cleanSchool(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = str(raw.name, 150);
+  if (!name) return null;
+  const scores = {}, explanations = {};
+  for (const k of AI_KEYS) {
+    const v = clampInt(raw.scores && raw.scores[k], 1, 5);
+    if (v === null) return null;
+    scores[k] = v;
+    explanations[k] = str(raw.explanations && raw.explanations[k], 500);
+  }
+  let badge = str(raw.badge, 40);
+  if (/^(null|none|n\/a|no)$/i.test(badge)) badge = '';
+  const aliases = (Array.isArray(raw.aliases) ? raw.aliases : []).map(a => str(a, 150)).filter(Boolean).slice(0, 6);
+  return {
+    name, short: str(raw.short, 30) || name.slice(0, 30), color: safeColor(raw.color), badge,
+    note: str(raw.note, 220), detail: str(raw.detail, 800), scores, explanations,
+    focusMajor: str(raw.focusMajor, 80), aliases, admit: cleanAdmit(raw.admit),
+  };
+}
+// School admission averages: {gpa, satAvg, sat25, sat75, policy}. null means not looked up yet;
+// an object of nulls means Claude was asked and didn't know.
+function numIn(v, lo, hi) {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
+}
+function cleanAdmit(a) {
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+  let gpa = numIn(a.gpa, 1, 5);
+  if (gpa !== null) gpa = Math.round(Math.min(gpa, 4) * 100) / 100;
+  const sat = v => { const n = numIn(v, 400, 1600); return n === null ? null : Math.round(n / 10) * 10; };
+  let satAvg = sat(a.satAvg), sat25 = sat(a.sat25), sat75 = sat(a.sat75);
+  if (sat25 !== null && sat75 !== null && sat25 > sat75) { const t = sat25; sat25 = sat75; sat75 = t; }
+  if (satAvg === null && sat25 !== null && sat75 !== null) satAvg = Math.round((sat25 + sat75) / 20) * 10;
+  const policy = ['required', 'optional', 'blind'].includes(a.policy) ? a.policy : '';
+  return { gpa, satAvg, sat25, sat75, policy };
+}
+// Student's own numbers. Returns {v} or {v:null, err}.
+function parseGpa(text) {
+  const t = String(text || '').trim();
+  if (!t) return { v: null };
+  if (!/^(\d(\.\d{0,2})?|\.\d{1,2})$/.test(t)) return { v: null, err: 'GPA should be a number like 3.75.' };
+  const n = Number(t);
+  if (!(n > 0 && n <= 4)) return { v: null, err: 'Enter your unweighted GPA, from 0 to 4.0.' };
+  return { v: Math.round(n * 100) / 100 };
+}
+function parseSat(text, final) {
+  const t = String(text || '').trim();
+  if (!t) return { v: null };
+  if (!/^\d{1,4}$/.test(t)) return { v: null, err: 'SAT should be a whole number like 1420.' };
+  const n = Number(t);
+  if (n > 1600) return { v: null, err: 'SAT totals run from 400 to 1600.' };
+  if (n < 400) return { v: null, err: final ? 'SAT totals run from 400 to 1600.' : '' };
+  return { v: n };
+}
+function findSchool(name) {
+  const n = norm(name);
+  if (!n) return null;
+  return S.schools.find(s => norm(s.name) === n || s.aliases.some(a => norm(a) === n)) || null;
+}
+function schoolById(id) { return S.schools.find(s => s.id === id) || null; }
+
+/* ═════════ Saving ═════════ */
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S));
+    storageOK = true;
+  } catch (e) {
+    storageOK = false;
+  }
+}
+function presetMatches(i, w) { return KEYS.every(k => PRESETS[i].w[k] === w[k]); }
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { storageOK = false; return; }
+  if (!raw) return;
+  let d = null;
+  try { d = JSON.parse(raw); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;
+  const st = freshState();
+  const dw = d.weights && typeof d.weights === 'object' ? d.weights : {};
+  for (const k of KEYS) { const w = clampInt(dw[k], 0, 5); if (w !== null) st.weights[k] = w; }
+  const savedPreset = clampInt(d.activePreset, 0, PRESETS.length - 1);
+  // Work saved before Admission fit existed: give it the weight of the preset that was in use.
+  if (clampInt(dw.admitFit, 0, 5) === null && savedPreset !== null) st.weights.admitFit = PRESETS[savedPreset].w.admitFit;
+  const dp = d.personalWeights && typeof d.personalWeights === 'object' ? d.personalWeights : {};
+  for (const p of PERSONAL) { const w = clampInt(dp[p.key], 0, 5); if (w !== null) st.personalWeights[p.key] = w; }
+  (Array.isArray(d.customFactors) ? d.customFactors : []).slice(0, CF_MAX).forEach(c => {
+    const id = clampInt(c && c.id, 1, 1e6);
+    if (id === null || st.customFactors.some(x => x.id === id)) return;
+    const w = clampInt(c.weight, 0, 5);
+    st.customFactors.push({ id, label: str(c.label, 28), weight: w === null ? 3 : w });
+  });
+  const dr = d.ratings && typeof d.ratings === 'object' ? d.ratings : {};
+  const dc = d.customScores && typeof d.customScores === 'object' ? d.customScores : {};
+  (Array.isArray(d.schools) ? d.schools : []).slice(0, MAX_SCHOOLS).forEach(r => {
+    const sc = cleanSchool(r);
+    const id = clampInt(r && r.id, 1, 1e6);
+    if (!sc || id === null || st.schools.some(x => x.id === id)) return;
+    sc.id = id;
+    st.schools.push(sc);
+    st.ratings[id] = {};
+    const rt = dr[id] && typeof dr[id] === 'object' ? dr[id] : {};
+    PERSONAL.forEach(p => { const v = clampInt(rt[p.key], 1, 5); if (v !== null) st.ratings[id][p.key] = v; });
+    st.customScores[id] = {};
+    const cs = dc[id] && typeof dc[id] === 'object' ? dc[id] : {};
+    st.customFactors.forEach(c => { const v = clampInt(cs[c.id], 1, 5); if (v !== null) st.customScores[id][c.id] = v; });
+  });
+  st.nextSchoolId = Math.max(st.schools.reduce((m, s) => Math.max(m, s.id + 1), 1), clampInt(d.nextSchoolId, 1, 1e6) || 1);
+  st.nextCfId = Math.max(st.customFactors.reduce((m, c) => Math.max(m, c.id + 1), 1), clampInt(d.nextCfId, 1, 1e6) || 1);
+  const ds = d.student && typeof d.student === 'object' ? d.student : {};
+  st.student = {
+    name: str(ds.name, 60),
+    major: MAJOR_SET.has(ds.major) ? ds.major : '',
+    year: /^\d{4}$/.test(String(ds.year || '')) ? String(ds.year) : '',
+    gpa: parseGpa(ds.gpa == null ? '' : String(ds.gpa)).v,
+    sat: parseSat(ds.sat == null ? '' : String(ds.sat), true).v,
+  };
+  st.activePreset = savedPreset !== null && presetMatches(savedPreset, st.weights) ? savedPreset : null;
+  if (d.narrative && Array.isArray(d.narrative.paragraphs)) {
+    const ps = d.narrative.paragraphs.map(p => str(p, 1600)).filter(Boolean).slice(0, 4);
+    if (ps.length) st.narrative = { paragraphs: ps, sig: str(d.narrative.sig, 40), at: str(d.narrative.at, 40) };
+  }
+  S = st;
+}
+
+/* ═════════ Scoring ═════════
+   Each school's score is the weighted average of every factor (1 to 5), shown on a 0 to 100 scale.
+   A rating the student has not given yet counts as neutral (3), so rating a school low can only lower it. */
+function activeCustom() { return S.customFactors.filter(cf => cf.label.trim()); }
+function ratingOf(id, key) { const v = S.ratings[id] && S.ratings[id][key]; return v == null ? null : v; }
+function customOf(id, cfId) { const v = S.customScores[id] && S.customScores[id][cfId]; return v == null ? null : v; }
+// Admission fit: each GPA/SAT the student entered is placed on the RUBRIC scale against the
+// school's average, and the two are averaged (halves round up). Not counted until one is entered.
+function fitBand(diff, cuts) {
+  if (diff >= cuts[0]) return 5;
+  if (diff >= cuts[1]) return 4;
+  if (diff >= cuts[2]) return 3;
+  if (diff >= cuts[3]) return 2;
+  return 1;
+}
+function admitFit(s) {
+  const g = S.student.gpa, t = S.student.sat;
+  if (g === null && t === null) return { score: null, text: 'Not counted yet. Enter your GPA or SAT in Student info to use this factor.' };
+  const a = s.admit;
+  if (!a) return { score: NEUTRAL, text: 'This school’s admission averages haven’t been looked up yet, so this counts as neutral for now.' };
+  const parts = [], pts = [];
+  if (g !== null) {
+    if (a.gpa !== null) {
+      const p = fitBand(Math.round((g - a.gpa) * 100) / 100, ADMIT.bands.gpa);
+      pts.push(p);
+      parts.push('Your GPA ' + g.toFixed(2) + ' vs. school average about ' + a.gpa.toFixed(2) + ': ' + FIT_WORDS[p] + '.');
+    } else parts.push('Claude doesn’t know this school’s average GPA.');
+  }
+  if (t !== null) {
+    if (a.policy === 'blind') parts.push('SAT not counted: this school is test-blind.');
+    else if (a.satAvg !== null) {
+      const p = fitBand(t - a.satAvg, ADMIT.bands.sat);
+      pts.push(p);
+      const range = a.sat25 !== null && a.sat75 !== null ? ', middle 50% ' + a.sat25 + '–' + a.sat75 : '';
+      parts.push('Your SAT ' + t + ' vs. school average about ' + a.satAvg + range + ': ' + FIT_WORDS[p] + '.' +
+        (a.policy === 'optional' ? ' Test-optional, so the average covers only students who sent scores.' : ''));
+    } else parts.push('Claude doesn’t know this school’s SAT average.');
+  }
+  if (!pts.length) return { score: NEUTRAL, text: parts.join(' ') + ' Counts as neutral.' };
+  return { score: Math.round(pts.reduce((x, y) => x + y, 0) / pts.length), text: parts.join(' ') };
+}
+function scoreOf(s, key) { return key === 'admitFit' ? admitFit(s).score : s.scores[key]; }
+function reasonOf(s, key) { return key === 'admitFit' ? admitFit(s).text : (s.explanations[key] || ''); }
+function hasAcademics() { return S.student.gpa !== null || S.student.sat !== null; }
+function scoreRaw(s) {
+  let num = 0, den = 0;
+  for (const f of FACTORS) {
+    const v = scoreOf(s, f.key);
+    if (v === null) continue;
+    const w = S.weights[f.key] || 0; num += v * w; den += w;
+  }
+  for (const p of PERSONAL) { const w = S.personalWeights[p.key] || 0; const v = ratingOf(s.id, p.key); num += (v === null ? NEUTRAL : v) * w; den += w; }
+  for (const cf of activeCustom()) { const w = cf.weight || 0; const v = customOf(s.id, cf.id); num += (v === null ? NEUTRAL : v) * w; den += w; }
+  return den > 0 ? ((num / den) - 1) / 4 * 100 : null;
+}
+function ranked() {
+  return S.schools.map(s => ({ s, v: scoreRaw(s) }))
+    .sort((a, b) => (b.v === null ? -1 : b.v) - (a.v === null ? -1 : a.v) || a.s.name.localeCompare(b.s.name));
+}
+
+/* ═════════ Scoring service ═════════ */
+function apiError(code, message, retryable) {
+  const e = new Error(message);
+  e.code = code;
+  e.retryable = !!retryable;
+  return e;
+}
+async function api(payload) {
+  let res;
+  try {
+    res = await fetch('/api/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, build: BUILD }) });
+  } catch (e) {
+    throw apiError('network', 'Couldn’t reach the scoring service. Check your connection and try again.', true);
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!data || typeof data !== 'object') {
+    if (res.status === 404) throw apiError('config', 'The scoring service isn’t installed on this site yet.', false);
+    throw apiError('timeout', 'The scoring service took too long or isn’t responding. Try again in a minute.', true);
+  }
+  if (typeof data.build === 'string' && data.build !== BUILD) { versionMismatch = true; renderVersionNote(); }
+  if (data.ok === true) return data;
+  const err = data.error;
+  if (err && typeof err === 'object' && typeof err.message === 'string' && err.message) {
+    throw apiError(String(err.code || 'error'), err.message, err.retryable);
+  }
+  versionMismatch = true; renderVersionNote();
+  throw apiError('version', 'This page and the scoring service are different versions. The site owner needs to upload both files from the same build.', false);
+}
+async function withRetry(fn) {
+  try { return await fn(); }
+  catch (e) {
+    if (!e.retryable) throw e;
+    await sleep(1500);
+    return await fn();
+  }
+}
+
+/* ═════════ Adding schools ═════════ */
+function setBusy(on, text) {
+  busy = on;
+  loadingText = on ? (text || '') : '';
+  ['add-btn', 'add-inp', 'drop-zone', 'reset-btn', 'major-banner-btn', 'admit-banner-btn'].forEach(id => { const el = $(id); if (el) el.disabled = on; });
+  renderRanking();
+}
+function setLoading(text) { loadingText = text; renderRanking(); }
+function setAddMsg(text, kind) { const el = $('add-msg'); el.textContent = text || ''; el.className = 'add-msg' + (kind ? ' ' + kind : ''); }
+function setUpSt(cls, msg) { const el = $('up-status'); el.className = 'up-st ' + cls; el.textContent = msg; }
+
+// Looks up one school and adds it. Returns {school} or {dup}.
+async function lookup(typed) {
+  const major = S.student.major;
+  const data = await api({ action: 'score', school: typed, major });
+  const sc = cleanSchool({ ...(data.school || {}), focusMajor: major, aliases: [typed] });
+  if (!sc) throw apiError('bad_response', 'Claude’s answer came back incomplete. Try again.', true);
+  const dup = findSchool(sc.name);
+  if (dup) {
+    if (dup.aliases.length < 6 && !dup.aliases.some(a => norm(a) === norm(typed))) dup.aliases.push(typed);
+    save();
+    return { dup };
+  }
+  sc.id = S.nextSchoolId++;
+  S.schools.push(sc);
+  S.ratings[sc.id] = {};
+  S.customScores[sc.id] = {};
+  save();
+  return { school: sc };
+}
+async function addSchool() {
+  if (busy) return;
+  const inp = $('add-inp');
+  const typed = str(inp.value, 120);
+  if (typed.length < 2) { setAddMsg('Type a college name first.', 'err'); return; }
+  if (S.schools.length >= MAX_SCHOOLS) { setAddMsg('The list is full (' + MAX_SCHOOLS + ' schools). Remove one to add another.', 'err'); return; }
+  const existing = findSchool(typed);
+  if (existing) { setAddMsg(existing.name + ' is already in your list.', 'err'); return; }
+  setAddMsg('');
+  setBusy(true, 'Looking up ' + typed + '…');
+  try {
+    const r = await lookup(typed);
+    if (r.dup) setAddMsg(r.dup.name + ' is already in your list.', 'err');
+    else { inp.value = ''; setAddMsg('Added ' + r.school.name + '.', 'ok'); }
+  } catch (e) {
+    setAddMsg(e.message, 'err');
+  }
+  setBusy(false);
+  renderAll();
+  if (!busy) inp.focus();
+}
+function removeSchool(id) {
+  const s = schoolById(id);
+  if (!s) return;
+  lastRemoved = { school: s, ratings: S.ratings[id], custom: S.customScores[id], index: S.schools.indexOf(s) };
+  S.schools = S.schools.filter(x => x.id !== id);
+  delete S.ratings[id];
+  delete S.customScores[id];
+  if (openId === id) openId = null;
+  $('undo-text').textContent = 'Removed ' + s.name + '.';
+  $('undo-bar').classList.add('show');
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { lastRemoved = null; $('undo-bar').classList.remove('show'); }, 10000);
+  save(); renderAll();
+}
+function undoRemove() {
+  if (!lastRemoved) return;
+  const r = lastRemoved;
+  lastRemoved = null;
+  clearTimeout(undoTimer);
+  $('undo-bar').classList.remove('show');
+  if (!schoolById(r.school.id) && !findSchool(r.school.name)) {
+    S.schools.splice(Math.min(r.index, S.schools.length), 0, r.school);
+    S.ratings[r.school.id] = r.ratings || {};
+    S.customScores[r.school.id] = r.custom || {};
+  }
+  save(); renderAll();
+}
+
+/* ═════════ CSV upload ═════════ */
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cur = '', inQ = false;
+  const t = String(text).replace(/^\uFEFF/, '');
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (inQ) {
+      if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+      else cur += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && t[i + 1] === '\n') i++;
+      row.push(cur); cur = '';
+      rows.push(row); row = [];
+    } else cur += c;
+  }
+  row.push(cur);
+  rows.push(row);
+  return rows.filter(r => r.some(cell => cell.trim() !== ''));
+}
+function handleDrop(e) {
+  e.preventDefault();
+  $('drop-zone').classList.remove('drag-over');
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+}
+function handleFile(file) {
+  if (!file) return;
+  $('file-input').value = '';
+  if (busy) { setUpSt('s-err', 'Wait for the current lookup to finish, then upload again.'); return; }
+  if (file.size > 2000000) { setUpSt('s-err', 'That file is too large. Upload a CSV list of school names.'); return; }
+  const reader = new FileReader();
+  reader.onerror = () => setUpSt('s-err', 'That file couldn’t be read.');
+  reader.onload = e => {
+    let rows = [];
+    try { rows = parseCSV(e.target.result); } catch (err) { rows = []; }
+    if (!rows.length) { setUpSt('s-err', 'That file is empty.'); return; }
+    const header = rows[0].map(c => c.trim());
+    if (header.includes('School') && header.some(c => /\(Score\)$/.test(c))) importResults(rows);
+    else batchAdd(namesFromRows(rows));
+  };
+  reader.readAsText(file);
+}
+function namesFromRows(rows) {
+  const header = rows[0].map(c => c.trim());
+  const headerWord = /^(colleges?|universit(y|ies)|schools?|names?|institutions?|college\s*\/\s*university|(school|college|university|institution) names?)$/i;
+  let col = header.findIndex(c => headerWord.test(c));
+  const hasHeader = col >= 0;
+  if (col < 0) col = 0;
+  return rows.slice(hasHeader ? 1 : 0).map(r => str(r[col] || '', 120)).filter(n => n.length >= 2);
+}
+async function batchAdd(names) {
+  if (busy) return;
+  const todo = [], seen = new Set();
+  for (const n of names) { const k = norm(n); if (k && !seen.has(k)) { seen.add(k); todo.push(n); } }
+  if (!todo.length) { setUpSt('s-err', 'No school names found in that file.'); return; }
+  const extra = Math.max(0, todo.length - MAX_BATCH);
+  if (extra) todo.length = MAX_BATCH;
+  setAddMsg('');
+  setBusy(true, 'Looking up ' + plural(todo.length, 'school') + '…');
+  let added = 0, skipped = 0, fatal = '';
+  const notFound = [], failed = [];
+  for (let i = 0; i < todo.length; i++) {
+    const n = todo[i];
+    if (findSchool(n)) { skipped++; continue; }
+    if (S.schools.length >= MAX_SCHOOLS) { failed.push(n); continue; }
+    const progress = 'Looking up ' + n + '… (' + (i + 1) + ' of ' + todo.length + ')';
+    setLoading(progress);
+    setUpSt('s-def', progress);
+    try {
+      const r = await withRetry(() => lookup(n));
+      if (r.dup) skipped++; else added++;
+    } catch (e) {
+      if (e.code === 'not_found') notFound.push(n);
+      else failed.push(n);
+      if (FATAL_CODES.includes(e.code)) { fatal = e.message; break; }
+    }
+  }
+  setBusy(false);
+  renderAll();
+  if (fatal) { setUpSt('s-err', (added ? plural(added, 'school') + ' added, then stopped. ' : '') + fatal); return; }
+  const parts = [plural(added, 'school') + ' added'];
+  if (skipped) parts.push(skipped + ' already in your list');
+  if (notFound.length) parts.push('Not recognized: ' + notFound.join(', '));
+  if (failed.length) parts.push('Couldn’t load, upload again to retry: ' + failed.join(', '));
+  if (extra) parts.push('Only the first ' + MAX_BATCH + ' names were read');
+  setUpSt(notFound.length || failed.length ? 's-err' : 's-ok', parts.join(' · '));
+}
+
+// Loads a file this tool exported earlier. No lookups needed.
+function importResults(rows) {
+  const H = rows[0].map(c => c.trim());
+  const col = name => H.indexOf(name);
+  const cSchool = col('School');
+  const fCols = FACTORS.map(f => ({ f, sc: col(f.label + ' (Score)'), ex: col(f.label + ' (Explanation)') }));
+  if (fCols.some(c => c.sc < 0 && !c.f.local)) {
+    setUpSt('s-err', 'That results file is from an older version of the tool. Upload a list of school names instead.');
+    return;
+  }
+  const pCols = PERSONAL.map(p => ({ p, i: col(p.label) }));
+  const lastP = Math.max(-1, ...pCols.map(c => c.i));
+  const cTotal = H.findIndex(c => /^(Total Score|Score \(0.100\))$/i.test(c));
+  const customCols = H.map((label, i) => ({ label, i }))
+    .filter(c => /^Custom: /.test(c.label) || (lastP >= 0 && cTotal > lastP && c.i > lastP && c.i < cTotal))
+    .map(c => ({ label: str(c.label.replace(/^Custom: /, ''), 28), i: c.i }))
+    .filter(c => c.label);
+  const weightRow = rows.find(r => (r[0] || '').trim() === '(weight)');
+  const digit = (cell, lo, hi) => { const m = /(\d)/.exec(String(cell || '')); return m ? clampInt(m[1], lo, hi) : null; };
+  const fresh = S.schools.length === 0;
+
+  if (fresh && weightRow) {
+    fCols.forEach(c => { const w = digit(weightRow[c.sc], 0, 5); if (w !== null) S.weights[c.f.key] = w; });
+    pCols.forEach(c => { if (c.i >= 0) { const w = digit(weightRow[c.i], 0, 5); if (w !== null) S.personalWeights[c.p.key] = w; } });
+    S.activePreset = PRESETS.findIndex((p, i) => presetMatches(i, S.weights));
+    if (S.activePreset < 0) S.activePreset = null;
+  }
+  // Match custom factor columns to custom factors, creating them when starting from an empty list.
+  const cfMap = [];
+  customCols.forEach(c => {
+    let cf = S.customFactors.find(x => norm(x.label) === norm(c.label));
+    if (!cf && fresh && S.customFactors.length < CF_MAX) {
+      const w = weightRow ? digit(weightRow[c.i], 0, 5) : null;
+      cf = { id: S.nextCfId++, label: c.label, weight: w === null ? 3 : w };
+      S.customFactors.push(cf);
+    }
+    if (cf) cfMap.push({ cf, i: c.i });
+  });
+
+  let added = 0, skipped = 0, bad = 0;
+  const majors = new Set();
+  rows.slice(1).forEach(r => {
+    if ((r[0] || '').trim() === '(weight)') return;
+    const name = str(r[cSchool] || '', 150);
+    if (!name) return;
+    const get = n => (col(n) >= 0 ? r[col(n)] || '' : '');
+    const scores = {}, explanations = {};
+    fCols.forEach(c => { if (c.f.local) return; scores[c.f.key] = digit(r[c.sc], 1, 5); explanations[c.f.key] = c.ex >= 0 ? r[c.ex] || '' : ''; });
+    // Admission averages: blank policy cell or "not looked up" (or an older file) means look them up later.
+    const policy = get('Test policy').trim().toLowerCase();
+    const admit = policy && policy !== 'not looked up'
+      ? { gpa: get('Avg GPA'), satAvg: get('Avg SAT'), sat25: get('SAT 25th'), sat75: get('SAT 75th'), policy }
+      : null;
+    const sc = cleanSchool({ name, short: get('Short Name'), badge: get('Badge'), note: get('Note'), detail: get('Detail'), color: get('Color'), focusMajor: get('Academic focus scored for'), scores, explanations, admit });
+    if (!sc) { bad++; return; }
+    if (findSchool(sc.name) || S.schools.length >= MAX_SCHOOLS) { skipped++; return; }
+    if (!MAJOR_SET.has(sc.focusMajor)) sc.focusMajor = '';
+    sc.id = S.nextSchoolId++;
+    S.schools.push(sc);
+    majors.add(sc.focusMajor);
+    S.ratings[sc.id] = {};
+    pCols.forEach(c => { if (c.i >= 0) { const v = digit(r[c.i], 1, 5); if (v !== null) S.ratings[sc.id][c.p.key] = v; } });
+    S.customScores[sc.id] = {};
+    cfMap.forEach(m => { const v = digit(r[m.i], 1, 5); if (v !== null) S.customScores[sc.id][m.cf.id] = v; });
+    added++;
+  });
+  if (fresh && !S.student.major && majors.size === 1) { const m = [...majors][0]; if (m) S.student.major = m; }
+  save(); renderAll();
+  const parts = [plural(added, 'school') + ' loaded from your results file'];
+  if (skipped) parts.push(skipped + ' already in your list');
+  if (bad) parts.push(bad + ' could not be read');
+  setUpSt(added || skipped ? 's-ok' : 's-err', parts.join(' · '));
+}
+
+/* ═════════ Start over ═════════ */
+function startOver() {
+  if (busy) return;
+  const btn = $('reset-btn');
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.textContent = 'Click again to erase everything';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = 'Start over'; }, 5000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false;
+  btn.textContent = 'Start over';
+  S = freshState();
+  openId = null; lastRemoved = null; narrError = '';
+  $('undo-bar').classList.remove('show');
+  try { localStorage.removeItem(STORE_KEY); } catch (e) { storageOK = false; }
+  setAddMsg('');
+  setUpSt('s-def', 'No file loaded');
+  $('add-inp').value = '';
+  $('si-name').value = '';
+  $('si-gpa').value = '';
+  $('si-sat').value = '';
+  setSiMsg('');
+  admitNote = ''; bannerNote = '';
+  buildStudentFields();
+  renderAll();
+}
+
+/* ═════════ Student info and major ═════════ */
+function onStudentName() { S.student.name = str($('si-name').value, 60); save(); renderNarrative(); renderPrintLine(); }
+function onYearChange() { S.student.year = $('si-year').value; save(); renderNarrative(); renderPrintLine(); }
+function onMajorChange() {
+  const v = $('si-major').value;
+  S.student.major = MAJOR_SET.has(v) ? v : '';
+  bannerNote = '';
+  save(); renderAll();
+}
+function setSiMsg(text, err) { const el = $('si-msg'); el.textContent = text || ''; el.className = 'si-msg' + (err ? ' err' : ''); }
+function academicsNote() {
+  return hasAcademics() ? 'Your GPA and SAT stay in this browser. They are not sent to Claude.' : '';
+}
+function onAcademics(final) {
+  const g = parseGpa($('si-gpa').value);
+  const t = parseSat($('si-sat').value, final);
+  S.student.gpa = g.v;
+  S.student.sat = t.v;
+  const err = [g.err, t.err].filter(Boolean).join(' ');
+  setSiMsg(err || academicsNote(), !!err);
+  save(); renderBanner(); renderRanking(); renderNarrative(); renderPrintLine();
+}
+function admitMissing() { return S.schools.filter(s => !s.admit); }
+
+// Looks up only the admission averages, for schools added before this feature or when a lookup missed them.
+async function lookupAdmit() {
+  if (busy) return;
+  const list = admitMissing();
+  if (!list.length) return;
+  admitNote = '';
+  setBusy(true, 'Looking up admission averages…');
+  let fatal = '';
+  const failed = [];
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    if (!schoolById(s.id)) continue;
+    setLoading('Looking up admission averages for ' + s.short + '… (' + (i + 1) + ' of ' + list.length + ')');
+    try {
+      const d = await withRetry(() => api({ action: 'admit', school: s.name }));
+      s.admit = cleanAdmit(d.admit && typeof d.admit === 'object' ? d.admit : {});
+      save();
+    } catch (e) {
+      failed.push(s.short);
+      if (FATAL_CODES.includes(e.code)) { fatal = e.message; break; }
+    }
+  }
+  save();
+  setBusy(false);
+  renderAll();
+  if (fatal) admitNote = fatal;
+  else if (failed.length) admitNote = 'Couldn’t look up ' + failed.join(', ') + '. Click the button to try again.';
+  renderBanner();
+}
+function staleFocus() { return S.schools.filter(s => s.focusMajor !== S.student.major); }
+
+// Re-scores only "Academic focus match". Every other score stays exactly as it was.
+async function rescoreFocus() {
+  if (busy) return;
+  const list = staleFocus();
+  if (!list.length) return;
+  const major = S.student.major;
+  bannerNote = '';
+  setBusy(true, 'Updating Academic focus scores…');
+  let done = 0, fatal = '';
+  const failed = [];
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    if (!schoolById(s.id)) continue;
+    if (!major) {
+      s.scores.academicFocus = NEUTRAL; s.explanations.academicFocus = NO_MAJOR_NOTE; s.focusMajor = ''; done++;
+      continue;
+    }
+    setLoading('Updating ' + s.short + ' for ' + major + '… (' + (i + 1) + ' of ' + list.length + ')');
+    try {
+      const d = await withRetry(() => api({ action: 'focus', school: s.name, major }));
+      const v = clampInt(d.score, 1, 5);
+      if (v === null) throw apiError('bad_response', 'Claude’s answer came back incomplete. Try again.', true);
+      s.scores.academicFocus = v;
+      s.explanations.academicFocus = str(d.explanation, 500);
+      s.focusMajor = major;
+      done++;
+      save();
+    } catch (e) {
+      failed.push(s.short);
+      if (FATAL_CODES.includes(e.code)) { fatal = e.message; break; }
+    }
+  }
+  save();
+  setBusy(false);
+  renderAll();
+  if (fatal) bannerNote = fatal;
+  else if (failed.length) bannerNote = 'Couldn’t update ' + failed.join(', ') + '. Click the button to try again.';
+  renderBanner();
+}
+
+/* ═════════ Weights, presets, ratings, custom factors ═════════ */
+function applyPreset(i) {
+  Object.assign(S.weights, PRESETS[i].w);
+  S.activePreset = i;
+  save(); renderPresets(); renderSliders(); renderRanking(); renderNarrative();
+}
+function onSlider(key, value) {
+  S.weights[key] = clampInt(value, 0, 5) || 0;
+  $('fv-' + key).textContent = S.weights[key];
+  $('fr-' + key).classList.toggle('off', S.weights[key] === 0);
+  S.activePreset = null;
+  save(); renderPresets(); renderRanking(); renderNarrative();
+}
+function adjPersonalWeight(key, delta) {
+  S.personalWeights[key] = Math.min(5, Math.max(0, (S.personalWeights[key] || 0) + delta));
+  save(); renderPWBar(); renderRanking(); renderNarrative();
+}
+function setRating(id, key, value) {
+  if (!schoolById(id)) return;
+  if (!S.ratings[id]) S.ratings[id] = {};
+  if (S.ratings[id][key] === value) delete S.ratings[id][key];
+  else S.ratings[id][key] = value;
+  save(); renderRanking(); renderNarrative();
+}
+function setCustomScore(id, cfId, value) {
+  if (!schoolById(id)) return;
+  if (!S.customScores[id]) S.customScores[id] = {};
+  if (S.customScores[id][cfId] === value) delete S.customScores[id][cfId];
+  else S.customScores[id][cfId] = value;
+  save(); renderRanking(); renderNarrative();
+}
+function addCustomFactor() {
+  if (S.customFactors.length >= CF_MAX) return;
+  const cf = { id: S.nextCfId++, label: '', weight: 3 };
+  S.customFactors.push(cf);
+  save(); renderCustomFactors(); renderRanking();
+  const inp = document.querySelector('#cfrow-' + cf.id + ' .cf-name-inp');
+  if (inp) inp.focus();
+}
+function removeCustomFactor(id) {
+  S.customFactors = S.customFactors.filter(cf => cf.id !== id);
+  Object.keys(S.customScores).forEach(sid => { if (S.customScores[sid]) delete S.customScores[sid][id]; });
+  save(); renderCustomFactors(); renderRanking(); renderNarrative();
+}
+function updateCFLabel(id, value) {
+  const cf = S.customFactors.find(c => c.id === id);
+  if (!cf) return;
+  cf.label = str(value, 28);
+  save(); renderRanking(); renderNarrative();
+}
+function updateCFWeight(id, value) {
+  const cf = S.customFactors.find(c => c.id === id);
+  if (!cf) return;
+  cf.weight = clampInt(value, 0, 5) || 0;
+  $('cfv-' + id).textContent = cf.weight;
+  save(); renderRanking(); renderNarrative();
+}
+function toggleOpen(id) { openId = openId === id ? null : id; renderRanking(); }
+
+/* ═════════ Rendering ═════════ */
+function buildStudentFields() {
+  $('si-major').innerHTML = '<option value="">— Select a major —</option>' + MAJORS.map(([group, list]) =>
+    '<optgroup label="' + h(group) + '">' + list.map(m => '<option value="' + h(m) + '">' + h(m) + '</option>').join('') + '</optgroup>').join('');
+  const now = new Date();
+  const first = now.getFullYear() + (now.getMonth() >= 6 ? 1 : 0);
+  const years = [];
+  for (let y = first; y < first + 8; y++) years.push(String(y));
+  if (S.student.year && !years.includes(S.student.year)) years.unshift(S.student.year);
+  $('si-year').innerHTML = '<option value="">— Select year —</option>' + years.map(y => '<option value="' + y + '">' + y + '</option>').join('');
+}
+function renderStudent() {
+  const name = $('si-name');
+  if (document.activeElement !== name && name.value !== S.student.name) name.value = S.student.name;
+  const major = $('si-major');
+  if (major.value !== S.student.major) major.value = S.student.major;
+  const year = $('si-year');
+  if (year.value !== S.student.year) year.value = S.student.year;
+  const gpa = $('si-gpa');
+  if (document.activeElement !== gpa && parseGpa(gpa.value).v !== S.student.gpa) gpa.value = S.student.gpa === null ? '' : S.student.gpa.toFixed(2);
+  const sat = $('si-sat');
+  if (document.activeElement !== sat && parseSat(sat.value, true).v !== S.student.sat) sat.value = S.student.sat === null ? '' : String(S.student.sat);
+  const msg = $('si-msg');
+  if (!msg.classList.contains('err')) setSiMsg(academicsNote());
+}
+function renderPrintLine() {
+  const parts = [];
+  if (S.student.name) parts.push(S.student.name);
+  if (S.student.major) parts.push(S.student.major);
+  if (S.student.year) parts.push('Class of ' + S.student.year);
+  if (S.student.gpa !== null) parts.push('GPA ' + S.student.gpa.toFixed(2));
+  if (S.student.sat !== null) parts.push('SAT ' + S.student.sat);
+  $('print-student').textContent = parts.length ? parts.join('  ·  ') : 'Student info not entered';
+}
+function renderBanner() {
+  renderAdmitBanner();
+  const stale = staleFocus();
+  const show = S.schools.length > 0 && stale.length > 0;
+  $('major-banner').classList.toggle('show', show);
+  if (!show) return;
+  const which = stale.length === S.schools.length && stale.length > 1 ? 'Your schools are' : plural(stale.length, 'school') + (stale.length === 1 ? ' is' : ' are');
+  const text = S.student.major
+    ? '⚠ ' + which + ' not yet scored on Academic focus for ' + S.student.major + '. This updates only that one score.'
+    : '⚠ ' + which + ' still scored on Academic focus for a major, and none is selected now. This resets that one score to neutral.';
+  $('major-banner-text').textContent = text + (bannerNote ? ' ' + bannerNote : '');
+  $('major-banner-btn').disabled = busy;
+}
+function renderAdmitBanner() {
+  const missing = admitMissing();
+  const show = hasAcademics() && missing.length > 0;
+  $('admit-banner').classList.toggle('show', show);
+  if (!show) return;
+  const which = missing.length === S.schools.length && missing.length > 1 ? 'Your schools don’t' : plural(missing.length, 'school') + (missing.length === 1 ? ' doesn’t' : ' don’t');
+  $('admit-banner-text').textContent = '⚠ ' + which + ' have admission averages yet, so Admission fit counts as neutral. This looks up only those averages.' + (admitNote ? ' ' + admitNote : '');
+  $('admit-banner-btn').disabled = busy;
+}
+function renderPresets() {
+  $('presets').innerHTML = PRESETS.map((p, i) =>
+    '<button type="button" class="preset-btn' + (S.activePreset === i ? ' active' : '') + '" aria-pressed="' + (S.activePreset === i) + '" onclick="applyPreset(' + i + ')">' + h(p.label) + '</button>').join('');
+}
+function renderSliders() {
+  $('sliders').innerHTML = FACTORS.map(f => {
+    const w = S.weights[f.key];
+    const scale = f.scale.map(([n, d]) => '<div class="tip-row"><span class="tip-score">' + h(n) + '</span><span>' + h(d) + '</span></div>').join('');
+    return '<div class="fr' + (w === 0 ? ' off' : '') + '" id="fr-' + f.key + '">' +
+      '<span class="fn" id="fl-' + f.key + '">' + h(f.label) + '</span>' +
+      '<button type="button" class="tip-icon" aria-label="How ' + h(f.label) + ' is scored" aria-expanded="false" onclick="toggleTip(event,\'' + f.key + '\')">i</button>' +
+      '<div class="tip-bubble" role="note"><div class="tip-ai">' + (f.local ? 'Your GPA and SAT vs. AI-estimated school averages' : 'AI estimate, not a live data lookup') + '</div>' +
+      '<div class="tip-how">' + h(f.considers) + '</div><div class="tip-scale">' + scale + '</div>' +
+      '<div class="tip-verify">Verify with ' + h(f.verify) + '.</div></div>' +
+      '<input type="range" min="0" max="5" step="1" value="' + w + '" aria-labelledby="fl-' + f.key + '" oninput="onSlider(\'' + f.key + '\',this.value)">' +
+      '<span class="fv" id="fv-' + f.key + '">' + w + '</span></div>';
+  }).join('');
+}
+function toggleTip(event, key) {
+  event.stopPropagation();
+  const row = $('fr-' + key);
+  const wasOpen = row.classList.contains('tip-open');
+  closeTips();
+  if (!wasOpen) { row.classList.add('tip-open'); row.querySelector('.tip-icon').setAttribute('aria-expanded', 'true'); }
+}
+function closeTips() {
+  document.querySelectorAll('.fr.tip-open').forEach(r => { r.classList.remove('tip-open'); r.querySelector('.tip-icon').setAttribute('aria-expanded', 'false'); });
+}
+function renderCustomFactors() {
+  $('cf-rows').innerHTML = S.customFactors.map(cf =>
+    '<div class="cf-row" id="cfrow-' + cf.id + '">' +
+    '<input class="cf-name-inp" placeholder="Factor name…" value="' + h(cf.label) + '" maxlength="28" aria-label="Custom factor name" oninput="updateCFLabel(' + cf.id + ',this.value)">' +
+    '<input type="range" class="cf-slider" min="0" max="5" step="1" value="' + cf.weight + '" aria-label="Weight for this custom factor" oninput="updateCFWeight(' + cf.id + ',this.value)">' +
+    '<span class="cf-val" id="cfv-' + cf.id + '">' + cf.weight + '</span>' +
+    '<button type="button" class="cf-rm" aria-label="Remove this custom factor" onclick="removeCustomFactor(' + cf.id + ')">&#215;</button></div>').join('');
+  $('cf-empty').style.display = S.customFactors.length ? 'none' : '';
+  $('tour-custom').classList.toggle('no-cf', !S.customFactors.length);
+  $('cf-add-btn').style.display = S.customFactors.length >= CF_MAX ? 'none' : '';
+}
+function renderPWBar() {
+  const bar = $('pw-bar');
+  const active = document.activeElement;
+  const fk = active && bar.contains(active) && active.dataset ? active.dataset.fk : null;
+  bar.innerHTML = '<span class="pw-lbl">Weight of your own ratings</span>' + PERSONAL.map(p => {
+    const w = S.personalWeights[p.key];
+    return '<div class="pw-item"><span class="pw-name">' + p.icon + ' ' + h(p.label) + '</span><div class="pw-stepper">' +
+      '<button type="button" class="pw-dec" data-fk="pwd-' + p.key + '" aria-label="Lower the weight of ' + h(p.label) + '" onclick="adjPersonalWeight(\'' + p.key + '\',-1)">&minus;</button>' +
+      '<span class="pw-val">' + w + '</span>' +
+      '<button type="button" class="pw-inc" data-fk="pwi-' + p.key + '" aria-label="Raise the weight of ' + h(p.label) + '" onclick="adjPersonalWeight(\'' + p.key + '\',1)">+</button></div></div>';
+  }).join('');
+  if (fk) { const el = bar.querySelector('[data-fk="' + fk + '"]'); if (el) el.focus(); }
+}
+function ratingRow(icon, labelText, current, fkBase, call) {
+  const label = h(labelText);
+  const btns = [1, 2, 3, 4, 5].map(n =>
+    '<button type="button" class="rs-btn' + (current === n ? ' active' : '') + '" data-fk="' + fkBase + '-' + n + '" aria-pressed="' + (current === n) + '" aria-label="' + label + ': ' + n + ', ' + RATING_LABELS[n] + '" onclick="' + call + ',' + n + ')">' + n + '</button>').join('');
+  return '<div class="rs-row"><span class="rs-lbl">' + icon + ' ' + label + '</span><div class="rs-btns">' + btns + '</div>' +
+    '<span class="rs-val' + (current ? ' rated' : '') + '">' + (current ? RATING_LABELS[current] : 'not rated (counts as neutral)') + '</span></div>';
+}
+function schoolRow(s, v, i) {
+  const isOpen = openId === s.id;
+  const pct = v === null ? 0 : Math.max(0, Math.min(100, v));
+  const stale = s.focusMajor !== S.student.major;
+  const customs = activeCustom();
+  const strip = PERSONAL.map(p => ratingRow(p.icon, p.label, ratingOf(s.id, p.key), 'r' + s.id + p.key, 'setRating(' + s.id + ',\'' + p.key + '\''))
+    .concat(customs.map(cf => ratingRow('✦', cf.label, customOf(s.id, cf.id), 'c' + s.id + '-' + cf.id, 'setCustomScore(' + s.id + ',' + cf.id)))
+    .join('');
+  const rows = FACTORS.map(f => {
+    const val = scoreOf(s, f.key);
+    const off = !(S.weights[f.key] > 0) || val === null;
+    const pips = [1, 2, 3, 4, 5].map(n => '<span class="pip"' + (val !== null && n <= val ? ' style="background:' + s.color + '"' : '') + '></span>').join('');
+    let extra = '';
+    if (f.key === 'academicFocus') {
+      if (s.focusMajor) extra = 'Scored for ' + s.focusMajor + '.';
+      if (stale) extra += (extra ? ' ' : '') + 'Not yet updated for your current selection.';
+    }
+    const offNote = val === null ? ' <span class="dr-off">(not counted)</span>' : off ? ' <span class="dr-off">(weight 0)</span>' : '';
+    return '<div class="dr' + (off ? ' off' : '') + '"><div class="dr-l">' + h(f.label) + offNote + '</div>' +
+      '<div class="dr-p"><span class="pips" aria-hidden="true">' + pips + '</span><span class="dr-n">' + (val === null ? '–' : val + '/5') + '</span></div>' +
+      '<div class="dr-e">' + h(reasonOf(s, f.key) || 'No reason was given for this score.') + (extra ? ' <span class="dr-x">' + h(extra) + '</span>' : '') + '</div></div>';
+  }).join('');
+  return '<div class="school-row' + (isOpen ? ' open' : '') + '">' +
+    '<div class="si" onclick="toggleOpen(' + s.id + ')">' +
+      '<span class="rnum' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' +
+      '<span class="dot" style="background:' + s.color + '"></span>' +
+      '<button type="button" class="sinfo" data-fk="t' + s.id + '" aria-expanded="' + isOpen + '" onclick="event.stopPropagation();toggleOpen(' + s.id + ')">' +
+        '<span class="sname">' + h(s.short) + (s.badge ? '<span class="badge">' + h(s.badge) + '</span>' : '') + '<span class="caret" aria-hidden="true">&#9656;</span></span>' +
+        '<span class="snote">' + h(s.note) + '</span></button>' +
+      '<div class="bwrap"><div class="bbg"><div class="bfill" style="width:' + pct.toFixed(1) + '%;background:' + s.color + '"></div></div>' +
+        '<div class="bpts">' + (v === null ? 'no weights set' : '<strong>' + Math.round(v) + '</strong> / 100') + '</div></div>' +
+      '<button type="button" class="rm-btn" aria-label="Remove ' + h(s.name) + '" onclick="event.stopPropagation();removeSchool(' + s.id + ')">&#215;</button>' +
+    '</div>' +
+    '<div class="rating-strip">' + strip + '</div>' +
+    '<div class="detail-panel">' + (s.detail ? '<p class="detail-text"><strong>' + h(s.name) + '.</strong> ' + h(s.detail) + '</p>' : '<p class="detail-text"><strong>' + h(s.name) + '</strong></p>') +
+      rows + '<div class="detail-foot">Reasons are written by Claude from general knowledge. Check anything that matters to your decision.</div></div>' +
+  '</div>';
+}
+function renderRanking() {
+  const box = $('ranking');
+  const active = document.activeElement;
+  const fk = active && box.contains(active) && active.dataset ? active.dataset.fk : null;
+  const loading = loadingText ? '<div class="loading-row"><span class="spin"></span> ' + h(loadingText) + '</div>' : '';
+  if (!S.schools.length) {
+    box.innerHTML = loading || '<div class="empty">No schools yet.<br>Type a college name above and click <strong>Look up school</strong> to get started.</div>';
+  } else {
+    box.innerHTML = loading + ranked().map(({ s, v }, i) => schoolRow(s, v, i)).join('');
+  }
+  if (fk) { const el = box.querySelector('[data-fk="' + fk + '"]'); if (el) el.focus(); }
+  renderTag();
+}
+function renderTag() { $('pg-tag').textContent = plural(S.schools.length, 'school'); }
+function renderSaveNote() {
+  $('save-note').textContent = storageOK
+    ? 'Saved in this browser. On a shared computer, click Start over when you finish.'
+    : 'This browser isn’t saving your work. Download the CSV before you close the page.';
+}
+function renderVersionNote() { $('version-note').classList.toggle('show', versionMismatch); }
+function renderAll() {
+  renderStudent(); renderPrintLine(); renderBanner(); renderPresets(); renderSliders(); renderCustomFactors();
+  renderPWBar(); renderRanking(); renderNarrative(); renderSaveNote(); renderVersionNote();
+}
+
+/* ═════════ AI narrative ═════════ */
+function narrativeSig() {
+  const customs = activeCustom();
+  return hash(JSON.stringify([
+    S.student.major, S.student.year, S.weights, S.personalWeights, customs.map(c => [c.label, c.weight]),
+    ranked().map(({ s }) => [s.name, KEYS.map(k => scoreOf(s, k)), ratingOf(s.id, 'growth'), ratingOf(s.id, 'comfort'), customs.map(c => customOf(s.id, c.id))]),
+  ]));
+}
+function personalize(text) {
+  const name = str(S.student.name, 60);
+  if (name) return text.replace(/\[STUDENT\]/g, name);
+  return text.replace(/(^|[.!?]\s+)\[STUDENT\]/g, '$1The student').replace(/\[STUDENT\]/g, 'the student');
+}
+function renderNarrative() {
+  const has = !!S.narrative;
+  const stale = has && S.narrative.sig !== narrativeSig();
+  $('narrative-section').classList.toggle('nar-empty', !has);
+  $('narrative-hint').style.display = !has && !narrLoading ? 'block' : 'none';
+  $('narrative-loading').style.display = narrLoading ? 'block' : 'none';
+  const out = $('narrative-output');
+  out.style.display = has ? 'block' : 'none';
+  out.classList.toggle('is-stale', stale);
+  out.innerHTML = has ? S.narrative.paragraphs.map(p => '<p>' + h(personalize(p)) + '</p>').join('') : '';
+  $('narrative-stale').style.display = stale && !narrLoading ? 'block' : 'none';
+  $('narrative-foot').style.display = has ? 'block' : 'none';
+  const err = $('narrative-error');
+  err.style.display = narrError ? 'block' : 'none';
+  err.textContent = narrError;
+  const btn = $('narrative-btn');
+  btn.disabled = narrLoading;
+  btn.innerHTML = has ? '&#8634; Refresh summary' : '&#10022; Generate summary';
+}
+async function generateNarrative() {
+  if (narrLoading) return;
+  if (!S.schools.length) { narrError = 'Add at least one school first.'; renderNarrative(); return; }
+  const customs = activeCustom();
+  const sig = narrativeSig();
+  const payload = {
+    action: 'narrative',
+    major: S.student.major,
+    gradYear: S.student.year,
+    weights: S.weights,
+    personalWeights: S.personalWeights,
+    customFactors: customs.map(c => ({ label: c.label, weight: c.weight })),
+    schools: ranked().map(({ s, v }) => ({
+      name: s.name, total: v === null ? null : Math.round(v), scores: Object.fromEntries(KEYS.map(k => [k, scoreOf(s, k)])),
+      ratings: { growth: ratingOf(s.id, 'growth'), comfort: ratingOf(s.id, 'comfort') },
+      custom: customs.map(c => customOf(s.id, c.id)),
+    })),
+  };
+  narrLoading = true; narrError = '';
+  renderNarrative();
+  try {
+    const d = await api(payload);
+    const ps = (Array.isArray(d.paragraphs) ? d.paragraphs : []).map(p => str(p, 1600)).filter(Boolean).slice(0, 4);
+    if (!ps.length) throw apiError('bad_response', 'Claude’s answer came back incomplete. Try again.', true);
+    S.narrative = { paragraphs: ps, sig, at: new Date().toISOString() };
+    save();
+  } catch (e) {
+    narrError = e.message;
+  }
+  narrLoading = false;
+  renderNarrative();
+}
+
+/* ═════════ Save as PDF and CSV download ═════════ */
+function setPrintDate() {
+  document.body.classList.toggle('print-reasons', $('print-reasons').checked);
+  $('print-date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  renderPrintLine();
+}
+function savePDF() {
+  if (!S.schools.length) { setAddMsg('Add some schools before saving a PDF.', 'err'); $('add-inp').focus(); return; }
+  setPrintDate();
+  setTimeout(() => window.print(), 60);
+}
+function csvCell(v) {
+  const s = String(v == null ? '' : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function downloadCSV() {
+  if (!S.schools.length) { setAddMsg('Add some schools before downloading results.', 'err'); $('add-inp').focus(); return; }
+  const customs = activeCustom();
+  const header = ['Rank', 'School', 'Short Name', 'Badge', 'Note',
+    ...FACTORS.flatMap(f => [f.label + ' (Score)', f.label + ' (Explanation)']),
+    ...PERSONAL.map(p => p.label),
+    ...customs.map(c => 'Custom: ' + c.label),
+    'Score (0-100)', 'Detail', 'Academic focus scored for', 'Color',
+    'Avg GPA', 'Avg SAT', 'SAT 25th', 'SAT 75th', 'Test policy'];
+  const weightRow = ['(weight)', '', '', '', '',
+    ...FACTORS.flatMap(f => ['weight: ' + S.weights[f.key], '']),
+    ...PERSONAL.map(p => 'weight: ' + S.personalWeights[p.key]),
+    ...customs.map(c => 'weight: ' + c.weight),
+    '', '', '', '', '', '', '', '', ''];
+  const rated = v => (v === null ? '' : v + ' - ' + RATING_LABELS[v]);
+  const data = ranked().map(({ s, v }, i) => [i + 1, s.name, s.short, s.badge, s.note,
+    ...FACTORS.flatMap(f => { const val = scoreOf(s, f.key); return [val === null ? '' : val, reasonOf(s, f.key)]; }),
+    ...PERSONAL.map(p => rated(ratingOf(s.id, p.key))),
+    ...customs.map(c => rated(customOf(s.id, c.id))),
+    v === null ? '' : Math.round(v), s.detail, s.focusMajor, s.color,
+    ...(s.admit ? [s.admit.gpa === null ? '' : s.admit.gpa.toFixed(2), s.admit.satAvg ?? '', s.admit.sat25 ?? '', s.admit.sat75 ?? '', s.admit.policy || 'unknown']
+                : ['', '', '', '', 'not looked up'])]);
+  const csv = '\uFEFF' + [header, weightRow, ...data].map(r => r.map(csvCell).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'bay-college-results-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/* ═════════ Guided tour ═════════ */
+const TOUR_STEPS = [
+  { target: null, icon: '🎓', pos: 'center', title: 'Welcome to the Bay College Decision Tool',
+    body: 'This quick tour shows how to compare colleges side by side and find your best fit. It takes about two minutes.' },
+  { target: 'tour-student', icon: '👤', pos: 'below', title: 'Step 1: Enter your student info',
+    body: 'Enter the student’s name, graduation year and <strong>Academic focus</strong>. Pick the major before adding schools, because it shapes one of the scores.' },
+  { target: 'tour-scores', icon: '📈', pos: 'below', title: 'GPA and SAT set Admission fit',
+    body: 'Enter an unweighted GPA, an SAT total, or both. Each school then gets an <strong>Admission fit</strong> score: higher when your numbers are at or above the school’s average. The averages are AI estimates, and your numbers stay in this browser.' },
+  { target: 'tour-major', icon: '🎯', pos: 'below', title: 'Academic focus shapes one score',
+    body: 'Claude scores each school on how strong it is for this major. If you change the major later, a yellow bar offers to update that one score. Nothing else is re-scored.' },
+  { target: 'tour-addschool', icon: '🔍', pos: 'below', title: 'Step 2: Add schools',
+    body: 'Type a college name and click <strong>Look up school</strong>. In a few seconds Claude estimates a score for each of the ' + AI_KEYS.length + ' factors and writes a one-sentence reason for each. These are AI estimates, not a live data lookup.' },
+  { target: 'tour-upload', icon: '📂', pos: 'above', title: 'Or upload a list',
+    body: 'Upload a CSV with one column of school names and Claude adds them to your list. You can also load a results file you downloaded earlier. Your work is saved in this browser, and <strong>Start over</strong> clears it.' },
+  { target: 'tour-weights', icon: '⚖️', pos: 'right', title: 'Step 3: Set what matters to you',
+    body: 'Slide each factor from 0 (ignore) to 5 (critical), or start from a <strong>Preset</strong>. Tap or hover the <strong>i</strong> beside a factor to see what Claude considers, the 1 to 5 scale, and where to verify it.' },
+  { target: 'tour-custom', icon: '✦', pos: 'right', title: 'Add your own factors',
+    body: 'Click <strong>+ Add factor</strong>, name it and set a weight. You then rate each school on it yourself. Up to three custom factors.' },
+  { target: 'tour-ranking', icon: '🏆', pos: 'left', title: 'Step 4: Review the ranking',
+    body: 'Each school gets a score out of 100 that updates as you change weights. Click a school to read the reason behind every score. Rate each school yourself from 1 to 5. Until you rate one it counts as neutral, and you can change how much your own ratings count.' },
+  { target: 'narrative-section', icon: '✍️', pos: 'above', title: 'Step 5: Generate an AI narrative',
+    body: 'When your schools, weights and ratings are set, click <strong>Generate summary</strong> for two short paragraphs on what rose to the top and the tradeoffs. If you change anything afterwards, the tool tells you the summary is out of date.' },
+  { target: 'tour-download', icon: '⬇️', pos: 'above', title: 'Step 6: Save or share',
+    body: '<strong>Download results as CSV</strong> saves everything, including the reasons, and can be loaded back in later. <strong>Save as PDF</strong> makes a clean copy to share with family or your counselor, with the reasons included if you tick the box.' },
+];
+let tourStep = 0;
+let tourActive = false;
+function tourStart() { tourStep = 0; tourActive = true; $('tour-overlay').classList.add('active'); tourRender(); $('tour-next').focus(); }
+function tourEnd() { tourActive = false; $('tour-overlay').classList.remove('active'); }
+function tourNext() { if (tourStep >= TOUR_STEPS.length - 1) { tourEnd(); return; } tourStep++; tourRender(); }
+function tourBack() { if (tourStep > 0) { tourStep--; tourRender(); } }
+function tourRender() {
+  const step = TOUR_STEPS[tourStep];
+  $('tour-badge').textContent = 'Step ' + (tourStep + 1) + ' of ' + TOUR_STEPS.length;
+  $('tour-dots').innerHTML = TOUR_STEPS.map((_, i) => '<div class="tour-dot' + (i === tourStep ? ' active' : '') + '"></div>').join('');
+  $('tour-icon').textContent = step.icon;
+  $('tour-title').textContent = step.title;
+  $('tour-body').innerHTML = step.body;
+  $('tour-back').style.display = tourStep === 0 ? 'none' : '';
+  $('tour-next').textContent = tourStep === TOUR_STEPS.length - 1 ? 'Done' : 'Next →';
+  const el = step.target ? $(step.target) : null;
+  if (el) el.scrollIntoView({ behavior: 'auto', block: 'center' });
+  tourPosition();
+}
+function tourPosition() {
+  if (!tourActive) return;
+  const step = TOUR_STEPS[tourStep];
+  const spot = $('tour-spotlight');
+  const card = $('tour-card');
+  const el = step.target ? $(step.target) : null;
+  const vw = window.innerWidth, vh = window.innerHeight, pad = 16;
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  if (!el) {
+    spot.style.left = (vw / 2) + 'px'; spot.style.top = (vh / 2) + 'px'; spot.style.width = '0px'; spot.style.height = '0px';
+    card.style.left = Math.max(pad, (vw - cw) / 2) + 'px';
+    card.style.top = Math.max(pad, (vh - ch) / 2) + 'px';
+    return;
+  }
+  const r = el.getBoundingClientRect();
+  spot.style.left = (r.left - 8) + 'px'; spot.style.top = (r.top - 8) + 'px';
+  spot.style.width = (r.width + 16) + 'px'; spot.style.height = (r.height + 16) + 'px';
+  let left = r.left, top = r.bottom + 16;
+  if (step.pos === 'above') { top = r.top - ch - 16; if (top < pad) top = r.bottom + 16; }
+  else if (step.pos === 'below') { if (top + ch > vh - pad) top = r.top - ch - 16; }
+  else if (step.pos === 'right') { left = r.right + 16; top = r.top; if (left + cw > vw - pad) { left = r.left; top = r.bottom + 16; } }
+  else if (step.pos === 'left') { left = r.left - cw - 16; top = r.top; if (left < pad) { left = r.left; top = r.top + 16; } }
+  card.style.left = Math.max(pad, Math.min(left, vw - cw - pad)) + 'px';
+  card.style.top = Math.max(pad, Math.min(top, vh - ch - pad)) + 'px';
+}
+
+/* ═════════ Start ═════════ */
+window.addEventListener('resize', tourPosition);
+window.addEventListener('scroll', tourPosition, { passive: true });
+window.addEventListener('beforeprint', setPrintDate);
+document.addEventListener('click', closeTips);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTips(); if (tourActive) tourEnd(); } });
+$('add-hint-text').textContent = 'Claude estimates a 1 to 5 score for ' + AI_KEYS.length +
+  ' of the factors, and the school’s admission averages, from its general knowledge. It is not a live data lookup, so verify anything important with the school.';
+load();
+buildStudentFields();
+renderAll();
+</script>
+</body>
+</html>
