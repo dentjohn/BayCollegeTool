@@ -404,6 +404,10 @@
         <label class="si-label" for="si-year">Graduation year</label>
         <select class="si-input" id="si-year" onchange="onYearChange()"></select>
       </div>
+      <div class="si-field" id="tour-size">
+        <label class="si-label" for="si-size">Preferred school size</label>
+        <select class="si-input" id="si-size" onchange="onSizeChange()"></select>
+      </div>
       <div class="si-pair" id="tour-scores">
         <div class="si-field">
           <label class="si-label" for="si-gpa">GPA (unweighted)</label>
@@ -424,6 +428,10 @@
     <div class="banner" id="admit-banner" role="status">
       <span id="admit-banner-text"></span>
       <button type="button" class="btn btn-sm" id="admit-banner-btn" onclick="lookupAdmit()">Look up admission averages</button>
+    </div>
+    <div class="banner" id="size-banner" role="status">
+      <span id="size-banner-text"></span>
+      <button type="button" class="btn btn-sm" id="size-banner-btn" onclick="lookupSize()">Look up school sizes</button>
     </div>
   </div>
 
@@ -523,7 +531,7 @@
 'use strict';
 /* ═════════ Settings ═════════
    BUILD and RUBRIC must match netlify/functions/claude-proxy.js. Upload both files together. */
-const BUILD = '2026-12-19.4';
+const BUILD = '2026-12-20.1';
 /* RUBRIC-START */
 const RUBRIC = [
   {
@@ -693,6 +701,42 @@ const RUBRIC = [
       [
         "1",
         "Above 20:1, lecture-heavy"
+      ]
+    ]
+  },
+  {
+    "key": "sizeFit",
+    "label": "School size match",
+    "local": true,
+    "considers": "How close the school's undergraduate enrollment is to the Preferred school size chosen in Student Info. Schools are placed in five sizes by number of undergraduates: very small (under 2,000), small (2,000 to 5,000), medium (5,000 to 15,000), large (15,000 to 30,000) and very large (over 30,000). The score drops one point for each size away from your choice. This factor does not count until you choose a size. Enrollment figures are AI estimates and leave out graduate students.",
+    "verify": "the school's Common Data Set, section B1, or NCES College Navigator",
+    "sizes": [
+      { "label": "Very small", "range": "under 2,000", "min": 0 },
+      { "label": "Small", "range": "2,000 to 5,000", "min": 2000 },
+      { "label": "Medium", "range": "5,000 to 15,000", "min": 5000 },
+      { "label": "Large", "range": "15,000 to 30,000", "min": 15000 },
+      { "label": "Very large", "range": "over 30,000", "min": 30000 }
+    ],
+    "scale": [
+      [
+        "5",
+        "The size you chose"
+      ],
+      [
+        "4",
+        "One size away, such as small or large when you chose medium"
+      ],
+      [
+        "3",
+        "Two sizes away"
+      ],
+      [
+        "2",
+        "Three sizes away"
+      ],
+      [
+        "1",
+        "Four sizes away: very small when you chose very large, or the reverse"
       ]
     ]
   },
@@ -897,9 +941,12 @@ const RUBRIC = [
 
 const FACTORS = RUBRIC;
 const KEYS = FACTORS.map(f => f.key);
-// Claude scores these. "local" factors (Admission fit) are worked out on this page.
+// Claude scores these. "local" factors (Admission fit, School size match) are worked out on this page.
 const AI_KEYS = FACTORS.filter(f => !f.local).map(f => f.key);
 const ADMIT = FACTORS.find(f => f.key === 'admitFit');
+const SIZES = FACTORS.find(f => f.key === 'sizeFit').sizes;      // five sizes, smallest first: {label, range, min}
+const GAP_WORDS = ['', 'one size', 'two sizes', 'three sizes', 'four sizes'];
+const TIP_HEAD = { admitFit: 'Your GPA and SAT vs. AI-estimated school averages', sizeFit: 'Your preferred size vs. AI-estimated enrollment' };
 const FIT_WORDS = ['', 'well below average', 'below average', 'slightly below average', 'at or above average', 'well above average'];
 const PERSONAL = [
   { key: 'growth',  label: 'Will push me to grow',   icon: '🎓' },
@@ -907,11 +954,11 @@ const PERSONAL = [
 ];
 const RATING_LABELS = ['', 'Strongly no', 'Probably not', 'Maybe', 'Probably yes', 'Strongly yes'];
 const PRESETS = [
-  { label: 'Balanced',   w: { cost:4, academics:4, admitFit:3, academicFocus:4, learningServices:3, classes:3, gradRate:3, safety:3, housing:3, diversity:3, spirit:3, weather:2, proximity:2 } },
-  { label: 'Value',      w: { cost:5, academics:3, admitFit:3, academicFocus:3, learningServices:2, classes:3, gradRate:4, safety:2, housing:2, diversity:2, spirit:2, weather:1, proximity:1 } },
-  { label: 'Academic',   w: { cost:2, academics:5, admitFit:4, academicFocus:5, learningServices:3, classes:5, gradRate:5, safety:3, housing:2, diversity:3, spirit:1, weather:1, proximity:1 } },
-  { label: 'Social',     w: { cost:2, academics:3, admitFit:2, academicFocus:2, learningServices:2, classes:2, gradRate:2, safety:4, housing:5, diversity:4, spirit:5, weather:4, proximity:3 } },
-  { label: 'Close home', w: { cost:3, academics:4, admitFit:3, academicFocus:3, learningServices:2, classes:3, gradRate:3, safety:3, housing:3, diversity:4, spirit:3, weather:4, proximity:5 } },
+  { label: 'Balanced',   w: { cost:4, academics:4, admitFit:3, academicFocus:4, learningServices:3, classes:3, sizeFit:3, gradRate:3, safety:3, housing:3, diversity:3, spirit:3, weather:2, proximity:2 } },
+  { label: 'Value',      w: { cost:5, academics:3, admitFit:3, academicFocus:3, learningServices:2, classes:3, sizeFit:1, gradRate:4, safety:2, housing:2, diversity:2, spirit:2, weather:1, proximity:1 } },
+  { label: 'Academic',   w: { cost:2, academics:5, admitFit:4, academicFocus:5, learningServices:3, classes:5, sizeFit:2, gradRate:5, safety:3, housing:2, diversity:3, spirit:1, weather:1, proximity:1 } },
+  { label: 'Social',     w: { cost:2, academics:3, admitFit:2, academicFocus:2, learningServices:2, classes:2, sizeFit:4, gradRate:2, safety:4, housing:5, diversity:4, spirit:5, weather:4, proximity:3 } },
+  { label: 'Close home', w: { cost:3, academics:4, admitFit:3, academicFocus:3, learningServices:2, classes:3, sizeFit:2, gradRate:3, safety:3, housing:3, diversity:4, spirit:3, weather:4, proximity:5 } },
 ];
 const MAJORS = [
   ['Arts & Humanities', ['Art & Art History', 'Communications & Media Studies', 'English & Literature', 'Film & Cinema Studies', 'History', 'Linguistics', 'Music', 'Philosophy', 'Theater & Performing Arts']],
@@ -937,13 +984,13 @@ const FATAL_CODES = ['model', 'config', 'billing', 'version', 'forbidden'];
 /* ═════════ State ═════════ */
 function freshState() {
   return {
-    schools: [],                              // {id,name,short,color,badge,note,detail,scores,explanations,focusMajor,aliases,admit}
+    schools: [],                              // {id,name,short,color,badge,note,detail,scores,explanations,focusMajor,aliases,admit,size}
     weights: { ...PRESETS[0].w },
     personalWeights: { growth: 4, comfort: 4 },
     ratings: {},                              // schoolId -> {growth:1-5, comfort:1-5}
     customFactors: [],                        // {id,label,weight}
     customScores: {},                         // schoolId -> {customFactorId:1-5}
-    student: { name: '', major: '', year: '', gpa: null, sat: null },   // gpa/sat stay in this browser
+    student: { name: '', major: '', year: '', size: null, gpa: null, sat: null },   // size = position in SIZES; gpa/sat stay in this browser
     activePreset: 0,
     narrative: null,                          // {paragraphs:[...], sig, at}
     nextSchoolId: 1,
@@ -964,6 +1011,7 @@ let storageOK = true;
 let versionMismatch = false;
 let bannerNote = '';
 let admitNote = '';
+let sizeNote = '';
 
 /* ═════════ Helpers ═════════ */
 const $ = id => document.getElementById(id);
@@ -1009,7 +1057,7 @@ function cleanSchool(raw) {
   return {
     name, short: str(raw.short, 30) || name.slice(0, 30), color: safeColor(raw.color), badge,
     note: str(raw.note, 220), detail: str(raw.detail, 800), scores, explanations,
-    focusMajor: str(raw.focusMajor, 80), aliases, admit: cleanAdmit(raw.admit),
+    focusMajor: str(raw.focusMajor, 80), aliases, admit: cleanAdmit(raw.admit), size: cleanSize(raw.size),
   };
 }
 // School admission averages: {gpa, satAvg, sat25, sat75, policy}. null means not looked up yet;
@@ -1029,6 +1077,13 @@ function cleanAdmit(a) {
   if (satAvg === null && sat25 !== null && sat75 !== null) satAvg = Math.round((sat25 + sat75) / 20) * 10;
   const policy = ['required', 'optional', 'blind'].includes(a.policy) ? a.policy : '';
   return { gpa, satAvg, sat25, sat75, policy };
+}
+// Undergraduate enrollment: {undergrads}. null means not looked up yet; {undergrads: null} means
+// Claude was asked and didn't know. Rounded, because the figure is an estimate.
+function cleanSize(z) {
+  if (!z || typeof z !== 'object' || Array.isArray(z)) return null;
+  const n = numIn(z.undergrads, 50, 200000);
+  return { undergrads: n === null ? null : n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n / 10) * 10 };
 }
 // Student's own numbers. Returns {v} or {v:null, err}.
 function parseGpa(text) {
@@ -1076,8 +1131,8 @@ function load() {
   const dw = d.weights && typeof d.weights === 'object' ? d.weights : {};
   for (const k of KEYS) { const w = clampInt(dw[k], 0, 5); if (w !== null) st.weights[k] = w; }
   const savedPreset = clampInt(d.activePreset, 0, PRESETS.length - 1);
-  // Work saved before Admission fit existed: give it the weight of the preset that was in use.
-  if (clampInt(dw.admitFit, 0, 5) === null && savedPreset !== null) st.weights.admitFit = PRESETS[savedPreset].w.admitFit;
+  // Work saved before a factor existed (Admission fit, School size match): give it the weight of the preset that was in use.
+  if (savedPreset !== null) KEYS.forEach(k => { if (clampInt(dw[k], 0, 5) === null) st.weights[k] = PRESETS[savedPreset].w[k]; });
   const dp = d.personalWeights && typeof d.personalWeights === 'object' ? d.personalWeights : {};
   for (const p of PERSONAL) { const w = clampInt(dp[p.key], 0, 5); if (w !== null) st.personalWeights[p.key] = w; }
   (Array.isArray(d.customFactors) ? d.customFactors : []).slice(0, CF_MAX).forEach(c => {
@@ -1108,6 +1163,7 @@ function load() {
     name: str(ds.name, 60),
     major: MAJOR_SET.has(ds.major) ? ds.major : '',
     year: /^\d{4}$/.test(String(ds.year || '')) ? String(ds.year) : '',
+    size: clampInt(ds.size, 0, SIZES.length - 1),
     gpa: parseGpa(ds.gpa == null ? '' : String(ds.gpa)).v,
     sat: parseSat(ds.sat == null ? '' : String(ds.sat), true).v,
   };
@@ -1223,8 +1279,30 @@ function groupOf(s) {
   if (!f.measured) return 'unsorted';
   return f.score >= 4 ? 'likely' : 'stretch';
 }
-function scoreOf(s, key) { return key === 'admitFit' ? admitFit(s).score : s.scores[key]; }
-function reasonOf(s, key) { return key === 'admitFit' ? admitFit(s).text : (s.explanations[key] || ''); }
+// School size match: the school's undergraduate enrollment is placed in one of the five SIZES, and the
+// score drops one point for each size away from the student's choice. Not counted until a size is chosen.
+function sizeBand(n) {
+  let b = 0;
+  SIZES.forEach((z, i) => { if (n >= z.min) b = i; });
+  return b;
+}
+function sizeFit(s) {
+  const want = S.student.size, z = s.size;
+  const known = !!z && z.undergrads !== null;
+  const b = known ? sizeBand(z.undergrads) : null;
+  const what = known ? 'About ' + z.undergrads.toLocaleString('en-US') + ' undergraduates, which is ' + SIZES[b].label.toLowerCase() + ' (' + SIZES[b].range + ').' : '';
+  if (want === null) return { score: null, text: (what ? what + ' ' : '') + 'Not counted yet. Choose a Preferred school size in Student info to use this factor.' };
+  if (!z) return { score: NEUTRAL, text: 'This school’s size hasn’t been looked up yet, so this counts as neutral for now.' };
+  if (!known) return { score: NEUTRAL, text: 'Claude doesn’t know this school’s undergraduate enrollment, so this counts as neutral.' };
+  const gap = Math.abs(b - want);
+  return {
+    score: Math.max(1, 5 - gap),
+    text: what + (gap ? ' That is ' + GAP_WORDS[gap] + ' away from your choice of ' + SIZES[want].label.toLowerCase() + '.' : ' That is the size you chose.'),
+  };
+}
+const LOCAL = { admitFit, sizeFit };                  // factors worked out on this page
+function scoreOf(s, key) { return LOCAL[key] ? LOCAL[key](s).score : s.scores[key]; }
+function reasonOf(s, key) { return LOCAL[key] ? LOCAL[key](s).text : (s.explanations[key] || ''); }
 function hasAcademics() { return S.student.gpa !== null || S.student.sat !== null; }
 function scoreRaw(s) {
   let num = 0, den = 0;
@@ -1284,7 +1362,7 @@ async function withRetry(fn) {
 function setBusy(on, text) {
   busy = on;
   loadingText = on ? (text || '') : '';
-  ['add-btn', 'add-inp', 'drop-zone', 'reset-btn', 'major-banner-btn', 'admit-banner-btn'].forEach(id => { const el = $(id); if (el) el.disabled = on; });
+  ['add-btn', 'add-inp', 'drop-zone', 'reset-btn', 'major-banner-btn', 'admit-banner-btn', 'size-banner-btn'].forEach(id => { const el = $(id); if (el) el.disabled = on; });
   renderRanking();
 }
 function setLoading(text) { loadingText = text; renderRanking(); }
@@ -1472,6 +1550,10 @@ function importResults(rows) {
 
   if (fresh && weightRow) {
     fCols.forEach(c => { const w = digit(weightRow[c.sc], 0, 5); if (w !== null) S.weights[c.f.key] = w; });
+    // A file saved before a factor existed has no column for it: give that factor the weight of the preset the rest match.
+    const inFile = fCols.filter(c => c.sc >= 0).map(c => c.f.key);
+    const filePreset = PRESETS.find(p => inFile.every(k => p.w[k] === S.weights[k]));
+    if (filePreset) fCols.filter(c => c.sc < 0).forEach(c => { S.weights[c.f.key] = filePreset.w[c.f.key]; });
     pCols.forEach(c => { if (c.i >= 0) { const w = digit(weightRow[c.i], 0, 5); if (w !== null) S.personalWeights[c.p.key] = w; } });
     S.activePreset = PRESETS.findIndex((p, i) => presetMatches(i, S.weights));
     if (S.activePreset < 0) S.activePreset = null;
@@ -1502,7 +1584,10 @@ function importResults(rows) {
     const admit = policy && policy !== 'not looked up'
       ? { gpa: get('Avg GPA'), satAvg: get('Avg SAT'), sat25: get('SAT 25th'), sat75: get('SAT 75th'), policy }
       : null;
-    const sc = cleanSchool({ name, short: get('Short Name'), badge: get('Badge'), note: get('Note'), detail: get('Detail'), color: get('Color'), focusMajor: get('Academic focus scored for'), scores, explanations, admit });
+    // Enrollment: a blank cell (or an older file) means look it up later; "unknown" means Claude didn't know.
+    const ug = get('Undergraduates').trim().replace(/,/g, '');
+    const size = ug ? { undergrads: /^\d/.test(ug) ? ug : null } : null;
+    const sc = cleanSchool({ name, short: get('Short Name'), badge: get('Badge'), note: get('Note'), detail: get('Detail'), color: get('Color'), focusMajor: get('Academic focus scored for'), scores, explanations, admit, size });
     if (!sc) { bad++; return; }
     if (findSchool(sc.name) || S.schools.length >= MAX_SCHOOLS) { skipped++; return; }
     if (!MAJOR_SET.has(sc.focusMajor)) sc.focusMajor = '';
@@ -1548,7 +1633,7 @@ function startOver() {
   $('si-gpa').value = '';
   $('si-sat').value = '';
   setSiMsg('');
-  admitNote = ''; bannerNote = '';
+  admitNote = ''; bannerNote = ''; sizeNote = '';
   buildStudentFields();
   renderAll();
 }
@@ -1607,6 +1692,42 @@ async function lookupAdmit() {
   renderAll();
   if (fatal) admitNote = fatal;
   else if (failed.length) admitNote = 'Couldn’t look up ' + failed.join(', ') + '. Click the button to try again.';
+  renderBanner();
+}
+function onSizeChange() {
+  S.student.size = clampInt($('si-size').value, 0, SIZES.length - 1);
+  sizeNote = '';
+  save(); renderAll();
+}
+function sizeMissing() { return S.schools.filter(s => !s.size); }
+
+// Looks up only undergraduate enrollment, for schools added before School size match existed.
+async function lookupSize() {
+  if (busy) return;
+  const list = sizeMissing();
+  if (!list.length) return;
+  sizeNote = '';
+  setBusy(true, 'Looking up school sizes…');
+  let fatal = '';
+  const failed = [];
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    if (!schoolById(s.id)) continue;
+    setLoading('Looking up the size of ' + s.short + '… (' + (i + 1) + ' of ' + list.length + ')');
+    try {
+      const d = await withRetry(() => api({ action: 'size', school: s.name }));
+      s.size = cleanSize(d.size && typeof d.size === 'object' ? d.size : {});
+      save();
+    } catch (e) {
+      failed.push(s.short);
+      if (FATAL_CODES.includes(e.code)) { fatal = e.message; break; }
+    }
+  }
+  save();
+  setBusy(false);
+  renderAll();
+  if (fatal) sizeNote = fatal;
+  else if (failed.length) sizeNote = 'Couldn’t look up ' + failed.join(', ') + '. Click the button to try again.';
   renderBanner();
 }
 function staleFocus() { return S.schools.filter(s => s.focusMajor !== S.student.major); }
@@ -1720,6 +1841,8 @@ function buildStudentFields() {
   for (let y = first; y < first + 8; y++) years.push(String(y));
   if (S.student.year && !years.includes(S.student.year)) years.unshift(S.student.year);
   $('si-year').innerHTML = '<option value="">— Select year —</option>' + years.map(y => '<option value="' + y + '">' + y + '</option>').join('');
+  $('si-size').innerHTML = '<option value="">— No preference —</option>' + SIZES.map((z, i) =>
+    '<option value="' + i + '">' + h(z.label + ': ' + z.range) + '</option>').join('');
 }
 function renderStudent() {
   const name = $('si-name');
@@ -1728,6 +1851,9 @@ function renderStudent() {
   if (major.value !== S.student.major) major.value = S.student.major;
   const year = $('si-year');
   if (year.value !== S.student.year) year.value = S.student.year;
+  const size = $('si-size');
+  const sizeValue = S.student.size === null ? '' : String(S.student.size);
+  if (size.value !== sizeValue) size.value = sizeValue;
   const gpa = $('si-gpa');
   if (document.activeElement !== gpa && parseGpa(gpa.value).v !== S.student.gpa) gpa.value = S.student.gpa === null ? '' : S.student.gpa.toFixed(2);
   const sat = $('si-sat');
@@ -1740,12 +1866,14 @@ function renderPrintLine() {
   if (S.student.name) parts.push(S.student.name);
   if (S.student.major) parts.push(S.student.major);
   if (S.student.year) parts.push('Class of ' + S.student.year);
+  if (S.student.size !== null) parts.push('Prefers a ' + SIZES[S.student.size].label.toLowerCase() + ' school');
   if (S.student.gpa !== null) parts.push('GPA ' + S.student.gpa.toFixed(2));
   if (S.student.sat !== null) parts.push('SAT ' + S.student.sat);
   $('print-student').textContent = parts.length ? parts.join('  ·  ') : 'Student info not entered';
 }
 function renderBanner() {
   renderAdmitBanner();
+  renderSizeBanner();
   const stale = staleFocus();
   const show = S.schools.length > 0 && stale.length > 0;
   $('major-banner').classList.toggle('show', show);
@@ -1766,6 +1894,15 @@ function renderAdmitBanner() {
   $('admit-banner-text').textContent = '⚠ ' + which + ' have admission averages yet, so Admission fit counts as neutral. This looks up only those averages.' + (admitNote ? ' ' + admitNote : '');
   $('admit-banner-btn').disabled = busy;
 }
+function renderSizeBanner() {
+  const missing = sizeMissing();
+  const show = S.student.size !== null && missing.length > 0;
+  $('size-banner').classList.toggle('show', show);
+  if (!show) return;
+  const which = missing.length === S.schools.length && missing.length > 1 ? 'Your schools don’t' : plural(missing.length, 'school') + (missing.length === 1 ? ' doesn’t' : ' don’t');
+  $('size-banner-text').textContent = '⚠ ' + which + ' have an enrollment figure yet, so School size match counts as neutral. This looks up only that figure.' + (sizeNote ? ' ' + sizeNote : '');
+  $('size-banner-btn').disabled = busy;
+}
 function renderPresets() {
   $('presets').innerHTML = PRESETS.map((p, i) =>
     '<button type="button" class="preset-btn' + (S.activePreset === i ? ' active' : '') + '" aria-pressed="' + (S.activePreset === i) + '" onclick="applyPreset(' + i + ')">' + h(p.label) + '</button>').join('');
@@ -1777,7 +1914,7 @@ function renderSliders() {
     return '<div class="fr' + (w === 0 ? ' off' : '') + '" id="fr-' + f.key + '">' +
       '<span class="fn" id="fl-' + f.key + '">' + h(f.label) + '</span>' +
       '<button type="button" class="tip-icon" aria-label="How ' + h(f.label) + ' is scored" aria-expanded="false" onclick="toggleTip(event,\'' + f.key + '\')">i</button>' +
-      '<div class="tip-bubble" role="note"><div class="tip-ai">' + (f.local ? 'Your GPA and SAT vs. AI-estimated school averages' : 'AI estimate, not a live data lookup') + '</div>' +
+      '<div class="tip-bubble" role="note"><div class="tip-ai">' + (TIP_HEAD[f.key] || 'AI estimate, not a live data lookup') + '</div>' +
       '<div class="tip-how">' + h(f.considers) + '</div><div class="tip-scale">' + scale + '</div>' +
       '<div class="tip-verify">Verify with ' + h(f.verify) + '.</div></div>' +
       '<input type="range" min="0" max="5" step="1" value="' + w + '" aria-labelledby="fl-' + f.key + '" oninput="onSlider(\'' + f.key + '\',this.value)">' +
@@ -1906,7 +2043,7 @@ function renderAll() {
 function narrativeSig() {
   const customs = activeCustom();
   return hash(JSON.stringify([
-    S.student.major, S.student.year, S.weights, S.personalWeights, customs.map(c => [c.label, c.weight]),
+    S.student.major, S.student.year, S.student.size, S.weights, S.personalWeights, customs.map(c => [c.label, c.weight]),
     ranked().map(({ s }) => [s.name, KEYS.map(k => scoreOf(s, k)), ratingOf(s.id, 'growth'), ratingOf(s.id, 'comfort'), customs.map(c => customOf(s.id, c.id))]),
   ]));
 }
@@ -1943,6 +2080,7 @@ async function generateNarrative() {
     action: 'narrative',
     major: S.student.major,
     gradYear: S.student.year,
+    sizePref: S.student.size === null ? '' : SIZES[S.student.size].label,
     weights: S.weights,
     personalWeights: S.personalWeights,
     customFactors: customs.map(c => ({ label: c.label, weight: c.weight })),
@@ -1990,12 +2128,12 @@ function downloadCSV() {
     ...PERSONAL.map(p => p.label),
     ...customs.map(c => 'Custom: ' + c.label),
     'Score (0-100)', 'Detail', 'Academic focus scored for', 'Color',
-    'Avg GPA', 'Avg SAT', 'SAT 25th', 'SAT 75th', 'Test policy', 'Admission group'];
+    'Avg GPA', 'Avg SAT', 'SAT 25th', 'SAT 75th', 'Test policy', 'Admission group', 'Undergraduates'];
   const weightRow = ['(weight)', '', '', '', '',
     ...FACTORS.flatMap(f => ['weight: ' + S.weights[f.key], '']),
     ...PERSONAL.map(p => 'weight: ' + S.personalWeights[p.key]),
     ...customs.map(c => 'weight: ' + c.weight),
-    '', '', '', '', '', '', '', '', '', ''];
+    '', '', '', '', '', '', '', '', '', '', ''];
   const rated = v => (v === null ? '' : v + ' - ' + RATING_LABELS[v]);
   const data = ranked().map(({ s, v }, i) => [i + 1, s.name, s.short, s.badge, s.note,
     ...FACTORS.flatMap(f => { const val = scoreOf(s, f.key); return [val === null ? '' : val, reasonOf(s, f.key)]; }),
@@ -2004,7 +2142,8 @@ function downloadCSV() {
     v === null ? '' : Math.round(v), s.detail, s.focusMajor, s.color,
     ...(s.admit ? [s.admit.gpa === null ? '' : s.admit.gpa.toFixed(2), s.admit.satAvg ?? '', s.admit.sat25 ?? '', s.admit.sat75 ?? '', s.admit.policy || 'unknown']
                 : ['', '', '', '', 'not looked up']),
-    (GROUPS.find(g => g.key === groupOf(s)) || { title: '' }).title]);
+    (GROUPS.find(g => g.key === groupOf(s)) || { title: '' }).title,
+    s.size ? (s.size.undergrads === null ? 'unknown' : s.size.undergrads) : '']);
   const csv = '\uFEFF' + [header, weightRow, ...data].map(r => r.map(csvCell).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
@@ -2021,7 +2160,7 @@ const TOUR_STEPS = [
   { target: null, icon: '🎓', pos: 'center', title: 'Welcome to the Bay College Decision Tool',
     body: 'This quick tour shows how to compare colleges side by side and find your best fit. It takes about two minutes.' },
   { target: 'tour-student', icon: '👤', pos: 'below', title: 'Step 1: Enter your student info',
-    body: 'Enter the student’s name, graduation year and <strong>Academic focus</strong>. Pick the major before adding schools, because it shapes one of the scores.' },
+    body: 'Enter the student’s name, graduation year and <strong>Academic focus</strong>. Pick the major before adding schools, because it shapes one of the scores. If size matters to you, choose a <strong>Preferred school size</strong> too.' },
   { target: 'tour-scores', icon: '📈', pos: 'below', title: 'GPA and SAT set Admission fit',
     body: 'Enter an unweighted GPA, an SAT total, or both. Each school then gets an <strong>Admission fit</strong> score: higher when your numbers are at or above the school’s average. The averages are AI estimates, and your numbers stay in this browser.' },
   { target: 'tour-major', icon: '🎯', pos: 'below', title: 'Academic focus shapes one score',
@@ -2093,7 +2232,7 @@ window.addEventListener('beforeprint', setPrintDate);
 document.addEventListener('click', closeTips);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTips(); if (tourActive) tourEnd(); } });
 $('add-hint-text').textContent = 'Claude estimates a 1 to 5 score for ' + AI_KEYS.length +
-  ' of the factors, and the school’s admission averages, from its general knowledge. It is not a live data lookup, so verify anything important with the school.';
+  ' of the factors, plus the school’s admission averages and undergraduate enrollment, from its general knowledge. It is not a live data lookup, so verify anything important with the school.';
 load();
 buildStudentFields();
 renderAll();
